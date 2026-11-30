@@ -32,10 +32,13 @@ function updatePillStyles(selector, dataAttr, activeVal) {
       if (reRender) renderMatrix();
     }
 
+    let inspectorHideTimer = null;
+
     function showDrawer() {
       const backdrop = document.getElementById('inspector-backdrop');
       const drawer = document.getElementById('inspector-drawer');
       if (!backdrop || !drawer) return;
+      clearTimeout(inspectorHideTimer);
       backdrop.classList.remove('hidden');
       requestAnimationFrame(() => {
         backdrop.classList.remove('opacity-0');
@@ -43,13 +46,19 @@ function updatePillStyles(selector, dataAttr, activeVal) {
       });
     }
 
+    document.addEventListener('keydown', event => {
+      const drawer = document.getElementById('inspector-drawer');
+      if (event.key === 'Escape' && drawer && !drawer.classList.contains('translate-x-full')) closeInspector();
+    });
+
     function closeInspector() {
       const backdrop = document.getElementById('inspector-backdrop');
       const drawer = document.getElementById('inspector-drawer');
       if (!backdrop || !drawer) return;
       backdrop.classList.add('opacity-0');
       drawer.classList.add('translate-x-full');
-      setTimeout(() => {
+      clearTimeout(inspectorHideTimer);
+      inspectorHideTimer = setTimeout(() => {
         backdrop.classList.add('hidden');
       }, 280);
     }
@@ -115,10 +124,10 @@ function updatePillStyles(selector, dataAttr, activeVal) {
               ${linkedIntel.map(item => `
                 <div onclick="openIntelInspector('${item.id}')" class="p-3 rounded-xl bg-obsidian hover:bg-slateSurface border border-borderDark cursor-pointer transition">
                   <div class="flex items-center justify-between text-[10px] font-mono text-gray-400 mb-1">
-                    <span class="text-rose-300 font-bold">${item.outlet || item.source}</span>
-                    <span>${item.date}</span>
+                    <span class="text-rose-300 font-bold">${escapeHtml(item.outlet || item.source)}</span>
+                    <span>${escapeHtml(item.date)}</span>
                   </div>
-                  <div class="text-xs font-bold text-white">${item.title}</div>
+                  <div class="text-xs font-bold text-white">${escapeHtml(item.title)}</div>
                 </div>
               `).join('')}
             </div>
@@ -131,8 +140,8 @@ function updatePillStyles(selector, dataAttr, activeVal) {
             <div class="space-y-2">
               ${linkedCves.map(c => `
                 <div onclick="openCveInspector('${c.cveId}')" class="p-3 rounded-xl bg-obsidian hover:bg-slateSurface border border-borderDark cursor-pointer flex justify-between items-center transition">
-                  <span class="font-mono text-xs font-bold text-white">${c.cveId} — ${c.alias}</span>
-                  <span class="font-mono text-xs text-crimsonAlert font-bold">CVSS ${c.cvss.toFixed(1)}</span>
+                  <span class="font-mono text-xs font-bold text-white">${escapeHtml(c.cveId)} — ${escapeHtml(c.alias)}</span>
+                  <span class="font-mono text-xs text-crimsonAlert font-bold">CVSS ${Number(c.cvss).toFixed(1)}</span>
                 </div>
               `).join('')}
             </div>
