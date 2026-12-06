@@ -1228,6 +1228,28 @@
         .map(rule => rule.id);
     }
 
+    // Keyword rules that tag live news with the dashboard's sector filters.
+    // Stories that match no rule fall back to Enterprise / SME IT so they never vanish from every sector.
+    const SECTOR_KEYWORD_RULES = [
+      {
+        sector: 'Financial Services (FCA SYSC 15A)',
+        pattern: /\b(bank(s|ing)?|financial|finance|fintech|payments?|card(holder)?s?|credit|insur(er|ance)|FCA|PRA|trading|crypto(currency)?|bitcoin|wallets?|exchange|building society|mortgages?|lenders?|ATMs?|SWIFT|fraud|money laundering|invest(ment|or)s?|pension)\b/i
+      },
+      {
+        sector: 'Critical National Infrastructure',
+        pattern: /\b(critical (national )?infrastructure|CNI|OT|ICS|SCADA|PLCs?|industrial|energy|power|grid|utilit(y|ies)|water|nuclear|oil|gas|pipelines?|transport|rail(way)?|aviation|airports?|airlines?|ports?|maritime|shipping|NHS|hospitals?|health(care)?|medical|manufactur(er|ing)|food|agricultur(e|al)|farm(s|ing)?|cold.chain|refrigerat\w*|defen[cs]e|military|government|council|ministry|MoD|elections?)\b/i
+      },
+      {
+        sector: 'Enterprise / SME IT',
+        pattern: /\b(retail(er|ers)?|shops?|e-?commerce|telecoms?|telco|mobile operators?|broadband|ISPs?|O2|Vodafone|BT|EE|Virgin Media|TalkTalk|SMEs?|small business(es)?|enterprises?|Microsoft|Windows|Office|Outlook|Exchange|SharePoint|Azure|AWS|cloud|SaaS|WordPress|plugins?|Chrome|browsers?|Linux|Android|iOS|Apple|VPNs?|firewalls?|routers?|Fortinet|FortiGate|Cisco|Ivanti|Citrix|NetScaler|Palo Alto|PAN-OS|Oracle|SAP|VMware|ransomware|phishing|email|software|apps?|developers?|npm|PyPI|GitHub|supply chain|data breach|customers?)\b/i
+      }
+    ];
+
+    function inferSectors(text) {
+      const sectors = SECTOR_KEYWORD_RULES.filter(rule => rule.pattern.test(text)).map(rule => rule.sector);
+      return sectors.length ? sectors : ['Enterprise / SME IT'];
+    }
+
     function normalizeLiveNewsItem(source, rawItem) {
       const title = cleanFeedText(rawItem.title);
       if (!title) return null;
@@ -1256,7 +1278,7 @@
         severity,
         title,
         summary: summary || 'No summary was provided by the source.',
-        sectors: [],
+        sectors: inferSectors(text),
         techniques,
         linkedCves: cvEIds,
         snortSid: 'Live source',
@@ -4065,5 +4087,7 @@
       }, 3400);
     }
   </script>
+  <!-- Shared UI helpers: filter pills, matrix highlight, inspector drawer & technique inspector -->
+  <script src="script.js"></script>
 </body>
 </html>
