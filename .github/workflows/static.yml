@@ -9,6 +9,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Hourly redeploy so new news stories get AI executive summaries
+  schedule:
+    - cron: "23 * * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -32,7 +36,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write AI executive summaries to data/summaries.json
+        # Summaries are optional: if this fails, the inspector shows its built-in briefing.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Summaries already on the live site are reused, so each article is summarised once.
+          PREVIOUS_SUMMARIES_URL: ${{ steps.pages.outputs.base_url }}/data/summaries.json
+        run: |
+          npm install --prefix scripts --no-audit --no-fund
+          node scripts/summarize-news.mjs
+      - name: Remove build-only files from the site
+        run: rm -rf scripts/node_modules scripts/package-lock.json
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

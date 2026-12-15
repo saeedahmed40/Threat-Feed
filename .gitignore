@@ -1,0 +1,4 @@
+# Build-time output and dependencies (generated in the Pages workflow)
+node_modules/
+/data/
+/scripts/package-lock.json

@@ -1,0 +1,9 @@
+{
+  "name": "threat-feed-scripts",
+  "private": true,
+  "description": "Build-time scripts run by the Pages workflow (not served to the browser).",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}
