@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Threat Feed Watch icon matching favicon.svg exactly. Author: Saeed Ahmed -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#1C1C1C"
+        android:strokeColor="#1BCA32"
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round"
+        android:pathData="M54,32 L72,39 V53 C72,64 64.5,72.5 54,77 C43.5,72.5 36,64 36,53 V39 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1BCA32"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M41.5,54 H47 L50.5,46 L55.5,62 L59,54 H66.5" />
+    <path
+        android:fillColor="#28C840"
+        android:pathData="M66.5,54 m-2.1,0 a2.1,2.1 0 1 0 4.2,0 a2.1,2.1 0 1 0 -4.2,0" />
+</vector>

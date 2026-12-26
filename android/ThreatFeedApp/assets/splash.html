@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Threat Feed SOC Console splash in saeedahmed40.com palette — responsive across all Android devices. Author: Saeed Ahmed -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#141414;--panel:#1C1C1C;--elev:#232323;--border:#2E2E2E;
+    --accent:#1BCA32;--accent-hi:#22DF3B;--glow:rgba(27,202,50,.35);
+    --warn:#FEBC2E;--danger:#FF5F57;
+    --text:#FFFFFF;--sec:#CFCFCF;--dim:#8B8B8B;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-user-select:none;user-select:none}
+  body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       padding:clamp(14px,3vw,32px);overflow-y:auto;
+       background:radial-gradient(ellipse at top,rgba(27,202,50,.10),transparent 58%),var(--bg)}
+  .status{display:flex;align-items:center;gap:8px;font:600 11px var(--mono);letter-spacing:.04em;color:var(--accent);
+          padding:5px 10px;border-radius:4px;background:var(--panel);border:1px solid var(--border);margin-bottom:14px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 1.6s infinite}
+  .panel{width:100%;max-width:min(480px,100%);background:var(--panel);border:1px solid var(--border);
+         border-top:2px solid var(--accent);border-radius:6px;overflow:hidden;
+         box-shadow:0 0 0 1px rgba(27,202,50,.06),0 18px 46px rgba(0,0,0,.6),0 0 36px rgba(27,202,50,.12)}
+  .bar{display:flex;align-items:center;justify-content:space-between;background:var(--elev);padding:10px 14px;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:8px;font:700 12px var(--sans);color:#fff}
+  .badge{font:600 10px var(--mono);color:var(--accent);background:rgba(27,202,50,.14);border:1px solid rgba(27,202,50,.38);padding:2px 6px;border-radius:3px}
+  .body{padding:clamp(16px,3vw,22px) clamp(14px,3vw,18px)}
+  h1{font-weight:700;font-size:clamp(20px,3.8vw,24px);color:#fff;letter-spacing:-.015em;margin-bottom:4px}
+  .sub{font-size:12px;color:var(--sec);margin-bottom:14px;line-height:1.45}
+  .log{font:400 12px/1.85 var(--mono);min-height:138px;color:var(--sec);background:var(--bg);
+       border:1px solid var(--border);border-radius:4px;padding:10px 12px}
+  .log .ok{color:var(--accent);font-weight:600}.log .info{color:#fff;font-weight:600}
+  .log .warn{color:var(--warn);font-weight:600}.log .err{color:var(--danger);font-weight:600}
+  .cursor{display:inline-block;width:7px;height:13px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  .prog{height:3px;background:var(--border);border-radius:2px;margin-top:14px;overflow:hidden}
+  .prog div{height:100%;width:10%;background:var(--accent);box-shadow:0 0 10px var(--glow);transition:width .35s ease}
+  .btn{display:none;margin-top:14px;width:100%;min-height:48px;padding:12px 16px;border-radius:4px;border:1px solid var(--accent);
+       background:var(--accent);color:#0b0b0b;font:700 13px var(--mono);cursor:pointer;transition:filter .15s,box-shadow .15s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{filter:brightness(.88)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 4px var(--glow)}
+  .foot{margin-top:14px;font:400 11px var(--mono);color:var(--dim);text-align:center}.foot span{color:var(--accent)}
+  @media (max-height:460px){
+    .status{margin-bottom:8px}
+    .log{min-height:84px;line-height:1.55}
+    .foot{margin-top:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .dot,.cursor{animation:none}
+    .prog div{transition:none}
+  }
+  @keyframes blink{50%{opacity:0}}@keyframes pulse{50%{opacity:.35}}
+</style>
+</head>
+<body>
+  <div class="status" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="state">SIEM INDEXER ONLINE</span></div>
+  <main class="panel">
+    <div class="bar">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="24 24 60 60" aria-hidden="true">
+          <rect x="24" y="24" width="60" height="60" rx="13" fill="#141414"/>
+          <path fill="#1C1C1C" stroke="#1BCA32" stroke-width="2.4" stroke-linejoin="round" d="M54,32 L72,39 V53 C72,64 64.5,72.5 54,77 C43.5,72.5 36,64 36,53 V39 Z"/>
+          <path fill="none" stroke="#1BCA32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M41.5,54 H47 L50.5,46 L55.5,62 L59,54 H66.5"/>
+          <circle cx="66.5" cy="54" r="2.1" fill="#28C840"/>
+        </svg>
+        <span>Threat Feed · SOC Console</span>
+      </div>
+      <span class="badge">ATT&amp;CK v20.1</span>
+    </div>
+    <div class="body">
+      <h1>Initializing SOC Workspace</h1>
+      <div class="sub">UK Cyber Intelligence · Vulnerability Detection · MITRE ATT&amp;CK® Mapper</div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="progWrap"><div id="bar"></div></div>
+      <button type="button" class="btn" id="retry" onclick="AndroidShell.retry()">./reconnect-collectors.sh</button>
+    </div>
+  </main>
+  <footer class="foot">built by <span>Saeed Ahmed</span> · saeedahmed40.com</footer>
+<script>
+  var offline = location.hash === '#offline';
+  var log = document.getElementById('log');
+  function line(html){ var c=log.querySelector('.cursor'); if(c) c.remove(); log.insertAdjacentHTML('beforeend', html + ' <span class="cursor"></span><br>'); }
+  function setProgress(p){
+    var v = Math.max(10, Math.min(100, p));
+    document.getElementById('bar').style.width = v + '%';
+    var w = document.getElementById('progWrap');
+    if (w) w.setAttribute('aria-valuenow', String(v));
+  }
+  if (offline) {
+    document.getElementById('state').textContent = 'COLLECTOR LINK DOWN';
+    document.getElementById('state').style.color = '#FF5F57';
+    var d=document.getElementById('dot'); d.style.background='#FF5F57'; d.style.boxShadow='0 0 8px #FF5F57';
+    line('<span class="info">Saeed:~$</span> ping saeedahmed40.com');
+    line('<span class="err">[ERR]</span> telemetry endpoint unreachable');
+    line('<span class="warn">[WRN]</span> active network required for live feeds');
+    setProgress(100); document.getElementById('bar').style.background='#FF5F57';
+    var retryBtn = document.getElementById('retry');
+    retryBtn.style.display='block';
+    retryBtn.focus();
+  } else {
+    var steps = [
+      '<span class="info">Saeed:~$</span> ./threat_feed --soc-console',
+      '<span class="ok">[OK]</span> ncsc-uk-collector connected',
+      '<span class="ok">[OK]</span> talos &amp; nvd-2.0 enricher online',
+      '<span class="ok">[OK]</span> mitre-attack-v20.1 matrix loaded',
+      '<span class="ok">[OK]</span> launching soc analyst dashboard'
+    ];
+    var i = 0;
+    (function next(){ if (i < steps.length) { line(steps[i++]); setTimeout(next, 360); } })();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.saeedahmed40.threatfeed"
+    android:versionCode="6"
+    android:versionName="1.5">
+
+    <!-- Target Android 16 (API 36): adaptive across phones, foldables, tablets, desktops, and XR -->
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <!--
+      Explicitly declare hardware features as optional so non-touch desktops, Chromebooks,
+      tablets, and Android XR headsets are never filtered out. Declaring android.hardware.type.pc
+      as optional also enables native mouse/trackpad pointer events on ChromeOS / desktop without
+      touch emulation.
+    -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+    <uses-feature android:name="android.hardware.type.pc" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:appCategory="news"
+        android:supportsRtl="true"
+        android:resizeableActivity="true"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true"
+        android:enableOnBackInvokedCallback="true">
+
+        <!-- Android 15/16+ Desktop Windowing: allow opening multiple Threat Feed windows side-by-side -->
+        <property
+            android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
+            android:value="true" />
+
+        <!-- Android XR: launch as a resizable 2D spatial panel in Home Space alongside other apps -->
+        <property
+            android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
+            android:value="XR_ACTIVITY_START_MODE_HOME_SPACE" />
+
+        <!--
+          Fully adaptive windowing: no orientation or aspect-ratio locks, resizable in split-screen,
+          freeform, desktop windows, foldables, and XR panels. Standard launchMode supports
+          multi-instance windows; configuration and display changes are handled in place so the
+          live WebView preserves its page, filters, and scroll position without reloading.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:launchMode="standard"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation|uiMode|touchscreen|fontScale|layoutDirection|locale|fontWeightAdjustment">
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="768dp"
+                android:minWidth="320dp"
+                android:minHeight="360dp"
+                android:gravity="center" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

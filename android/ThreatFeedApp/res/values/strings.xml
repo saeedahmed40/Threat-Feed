@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Threat Feed</string>
+    <string name="shortcut_group_navigation">Threat Feed</string>
+    <string name="shortcut_reload">Reload feed</string>
+    <string name="shortcut_search">Search threats</string>
+    <string name="shortcut_back">Navigate back</string>
+    <string name="shortcut_forward">Navigate forward</string>
+    <string name="shortcut_home">Go to home dashboard</string>
+    <string name="shortcut_zoom_in">Zoom in</string>
+    <string name="shortcut_zoom_out">Zoom out</string>
+    <string name="shortcut_zoom_reset">Reset zoom</string>
+    <string name="msg_no_app_for_link">No app can open this link</string>
+    <string name="msg_downloading">Downloading %1$s</string>
+    <string name="msg_saved">Saved %1$s to %2$s</string>
+    <string name="msg_download_failed">Download failed: %1$s</string>
+    <string name="msg_reloading_renderer">Reloading Threat Feed…</string>
+</resources>

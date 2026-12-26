@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 27+: keep dark navigation bar with light icons -->
+<resources>
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

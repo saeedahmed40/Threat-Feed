@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- True OLED black Wear OS outer canvas with saeedahmed40.com SOC surfaces -->
+<resources>
+    <color name="watch_bg">#000000</color>
+    <color name="watch_icon_bg">#141414</color>
+    <color name="watch_surface">#1C1C1C</color>
+    <color name="watch_border">#2E2E2E</color>
+    <color name="watch_accent">#1BCA32</color>
+</resources>

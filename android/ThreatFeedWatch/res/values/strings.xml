@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Threat Feed</string>
+    <string name="status_syncing">Syncing feeds…</string>
+    <string name="status_live">%1$d live alerts</string>
+    <string name="status_cached">%1$d cached · offline</string>
+    <string name="status_offline">Offline · tap Refresh</string>
+    <string name="filter_all">All</string>
+    <string name="filter_critical">Critical</string>
+    <string name="filter_ncsc">NCSC</string>
+    <string name="filter_news">News</string>
+    <string name="btn_refresh">Refresh Feed</string>
+    <string name="btn_open_link">Open Article</string>
+    <string name="btn_back">Back to Feed</string>
+    <string name="label_ai_brief">AI BRIEF</string>
+    <string name="label_summary">EXECUTIVE BRIEF</string>
+    <string name="label_attack">MITRE ATT&amp;CK®</string>
+    <string name="msg_no_matches">No alerts match this filter.</string>
+    <string name="msg_no_browser">Open saeedahmed40.com/Threat-Feed on your phone</string>
+</resources>

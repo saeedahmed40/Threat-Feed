@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Palette from saeedahmed40.com -->
+<resources>
+    <color name="bg">#141414</color>
+    <color name="card">#1C1C1C</color>
+    <color name="accent">#1BCA32</color>
+</resources>

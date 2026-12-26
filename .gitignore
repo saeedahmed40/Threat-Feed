@@ -2,3 +2,11 @@
 node_modules/
 /data/
 /scripts/package-lock.json
+
+# Android signing keys: never commit
+*.jks
+*.keystore
+/android/signing-password.txt
+
+# Old copies set aside for review
+/_archive/

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wear OS 3.0 (API 30) true black theme with swipe-to-dismiss -->
+<resources>
+    <style name="WatchTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/watch_bg</item>
+        <item name="android:colorBackground">@color/watch_bg</item>
+        <item name="android:colorAccent">@color/watch_accent</item>
+        <item name="android:windowSwipeToDismiss">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>
