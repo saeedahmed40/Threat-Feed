@@ -2,8 +2,8 @@ function updatePillStyles(selector, dataAttr, activeVal) {
       document.querySelectorAll(selector).forEach(btn => {
         const isSelected = btn.dataset[dataAttr] === activeVal;
         btn.className = isSelected
-          ? `${selector.replace('.', '')} px-2.5 py-1 rounded-full text-xs font-semibold bg-emeraldPulse/20 text-emeraldPulse border border-emeraldPulse/50 transition cursor-pointer`
-          : `${selector.replace('.', '')} px-2.5 py-1 rounded-full text-xs font-medium bg-obsidian text-gray-400 border border-borderDark hover:border-gray-500 transition cursor-pointer`;
+          ? `${selector.replace('.', '')} px-2.5 py-1 rounded text-xs font-semibold bg-emeraldPulse/20 text-emeraldPulse border border-emeraldPulse/60 transition cursor-pointer`
+          : `${selector.replace('.', '')} px-2.5 py-1 rounded text-xs font-medium bg-obsidian text-[#CFCFCF] border border-borderDark hover:border-gray-500 hover:text-white transition cursor-pointer`;
       });
     }
 

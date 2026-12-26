@@ -11,10 +11,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#141414">
 
-  <!-- Google Fonts: Montserrat, Roboto & JetBrains Mono -->
+  <!-- Google Fonts: Inter & JetBrains Mono (Wazuh / OpenSearch UI SOC typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,74 +32,136 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Roboto', 'sans-serif'],
-            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           },
           colors: {
-            obsidian: '#121417',
-            charcoal: '#1a1a1a',
-            slateSurface: '#21242b',
-            emeraldPulse: '#1bca32',
+            obsidian: '#141414',
+            charcoal: '#1C1C1C',
+            slateSurface: '#232323',
+            emeraldPulse: '#1BCA32',
             emeraldMuted: '#10B981',
-            amberAlert: '#F59E0B',
-            crimsonAlert: '#EF4444',
-            cyanAlert: '#06B6D4',
-            talosIndigo: '#6366F1',
-            newsRose: '#F43F5E',
+            wazuhBlue: '#1BCA32',
+            wazuhTeal: '#1BCA32',
+            amberAlert: '#FEBC2E',
+            crimsonAlert: '#FF5F57',
+            cyanAlert: '#22DF3B',
+            talosIndigo: '#8B8B8B',
+            newsRose: '#FF5F57',
             podcastViolet: '#A855F7',
-            borderDark: '#262930'
+            borderDark: '#2E2E2E'
           }
         }
-
       }
     };
   </script>
 
   <style>
+    :root {
+      color-scheme: dark;
+      --oui-bg: #141414;
+      --oui-panel: #1C1C1C;
+      --oui-elevated: #232323;
+      --oui-border: #2E2E2E;
+      --oui-primary: #1BCA32;
+      --oui-teal: #1BCA32;
+      --oui-warn: #FEBC2E;
+      --oui-danger: #FF5F57;
+      --oui-text: #FFFFFF;
+      --oui-subdued: #CFCFCF;
+      --oui-dim: #8B8B8B;
+      --oui-glow: rgba(27, 202, 50, 0.35);
+    }
+
     body {
-      background-color: #121417;
-      color: #f3f4f6;
-      font-family: 'Roboto', sans-serif;
+      background-color: var(--oui-bg);
+      color: var(--oui-text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .font-display {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.015em;
     }
 
     .font-mono {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Custom sleek dark SOC scrollbar */
-    .matrix-scroll::-webkit-scrollbar {
-      height: 9px;
-      width: 7px;
-    }
-    .matrix-scroll::-webkit-scrollbar-track {
-      background: #121417;
-      border-radius: 6px;
-    }
-    .matrix-scroll::-webkit-scrollbar-thumb {
-      background: #2d3139;
-      border-radius: 6px;
-      border: 2px solid #121417;
-    }
-    .matrix-scroll::-webkit-scrollbar-thumb:hover {
-      background: #1bca32;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Highlight glow for active matrix selection */
+    /* Wazuh SOC panel structure in saeedahmed40.com carbon + emerald palette */
+    .oui-panel {
+      background-color: var(--oui-panel);
+      border: 1px solid var(--oui-border);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .soc-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #CFCFCF;
+      border-left: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .soc-nav-link:hover {
+      background-color: #232323;
+      color: #FFFFFF;
+    }
+    .soc-nav-link.active {
+      background-color: rgba(27, 202, 50, 0.12);
+      color: #1BCA32;
+      border-left-color: #1BCA32;
+      font-weight: 600;
+    }
+
+    /* Modern standard + WebKit saeedahmed40.com dark SOC scrollbar */
+    .matrix-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #2E2E2E #141414;
+    }
+    .matrix-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 6px;
+    }
+    .matrix-scroll::-webkit-scrollbar-track {
+      background: #141414;
+      border-radius: 4px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb {
+      background: #2E2E2E;
+      border-radius: 4px;
+      border: 1px solid #141414;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb:hover {
+      background: #1BCA32;
+    }
+
+    /* Highlight glow for active matrix selection (saeedahmed40.com Emerald) */
     @keyframes borderGlow {
-      0%, 100% { box-shadow: 0 0 0 1px #1bca32, 0 0 14px rgba(27, 202, 50, 0.35); }
-      50% { box-shadow: 0 0 0 2px #1bca32, 0 0 22px rgba(27, 202, 50, 0.65); }
+      0%, 100% { box-shadow: 0 0 0 1px #1BCA32, 0 0 14px rgba(27, 202, 50, 0.35); }
+      50% { box-shadow: 0 0 0 2px #22DF3B, 0 0 22px rgba(27, 202, 50, 0.65); }
     }
     .technique-highlighted {
       animation: borderGlow 2.2s infinite ease-in-out;
-      border-color: #1bca32 !important;
+      border-color: #1BCA32 !important;
       transform: translateY(-1px);
       z-index: 10;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .technique-highlighted, .animate-pulse, .eq-bar { animation: none !important; }
     }
 
     .technique-dimmed {
@@ -178,57 +240,178 @@
     }
   </style>
 </head>
-<body class="bg-obsidian text-gray-100 antialiased selection:bg-emeraldPulse/30 selection:text-emeraldPulse">
+<body class="bg-obsidian text-white antialiased selection:bg-emeraldPulse/30 selection:text-emeraldPulse">
 
   <!-- Non-blocking Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Main SOC / CTI Command Centre Container -->
-  <main class="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <!-- WAZUH-STYLE TOP GLOBAL SIEM HEADER -->
+  <header class="sticky top-0 z-30 h-12 bg-charcoal border-b border-borderDark px-3 sm:px-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button
+        id="soc-sidebar-toggle"
+        type="button"
+        onclick="toggleSocSidebar()"
+        aria-label="Toggle SOC Navigation"
+        class="p-1.5 rounded hover:bg-slateSurface text-gray-300 hover:text-white border border-transparent hover:border-borderDark transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Brand Mark (uses favicon.svg) -->
+      <a href="#section-overview" class="flex items-center gap-2 shrink-0">
+        <img src="favicon.svg" alt="Threat Feed" class="w-7 h-7 rounded border border-borderDark shrink-0" width="28" height="28">
+        <span class="font-display font-bold text-sm tracking-tight text-white">Threat Feed</span>
+      </a>
+
+      <!-- OpenSearch / Wazuh Breadcrumbs -->
+      <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-1.5 text-xs text-gray-400 pl-2 border-l border-borderDark truncate">
+        <span class="hover:text-gray-200">Threat Intelligence</span>
+        <span class="text-gray-600">/</span>
+        <span class="text-white font-medium truncate">MITRE ATT&amp;CK® v20.1 SOC Console</span>
+      </nav>
+    </div>
+
+    <!-- Right SIEM Telemetry Strip -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-obsidian border border-borderDark text-[11px] font-mono text-wazuhTeal">
+        <span class="w-2 h-2 rounded-full bg-wazuhTeal animate-pulse"></span>
+        <span>INDEXER ACTIVE</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded bg-obsidian border border-borderDark text-[11px] font-mono text-gray-300 tabular-nums">
+        <svg class="w-3.5 h-3.5 text-wazuhBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="soc-utc-clock">UTC SYNCING…</span>
+      </div>
+      <span class="px-2 py-1 rounded bg-wazuhBlue/15 border border-wazuhBlue/40 text-[11px] font-mono font-semibold text-cyanAlert">
+        SOC TIER-2
+      </span>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="soc-sidebar-backdrop" onclick="closeSocSidebar()" class="fixed inset-0 bg-black/65 z-30 hidden lg:hidden"></div>
+
+  <!-- WAZUH SHELL: LEFT MODULE RAIL + MAIN WORKSPACE -->
+  <div class="flex min-h-[calc(100vh-3rem)]">
+
+    <!-- Left Wazuh SIEM Navigation Rail -->
+    <aside id="soc-sidebar" class="fixed lg:sticky top-12 left-0 z-30 h-[calc(100vh-3rem)] w-60 bg-charcoal border-r border-borderDark flex flex-col justify-between p-3 overflow-y-auto matrix-scroll transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="space-y-5">
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500">
+            Threat Intelligence
+          </div>
+          <nav class="space-y-0.5">
+            <a href="#section-overview" onclick="closeSocSidebar()" class="soc-nav-link active">
+              <svg class="w-4 h-4 text-wazuhBlue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>SOC Overview</span>
+            </a>
+            <a href="#section-analytics" onclick="closeSocSidebar()" class="soc-nav-link">
+              <svg class="w-4 h-4 text-wazuhTeal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Telemetry &amp; Charts</span>
+            </a>
+            <a href="#section-news" onclick="closeSocSidebar()" class="soc-nav-link">
+              <svg class="w-4 h-4 text-crimsonAlert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Live Threat Events</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500">
+            Detection &amp; MITRE
+          </div>
+          <nav class="space-y-0.5">
+            <a href="#matrix-section" onclick="closeSocSidebar()" class="soc-nav-link">
+              <svg class="w-4 h-4 text-wazuhBlue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M4 5h16M4 10h16M4 15h16M4 20h16"/></svg>
+              <span>MITRE ATT&amp;CK® Matrix</span>
+            </a>
+            <a href="#section-cve" onclick="closeSocSidebar()" class="soc-nav-link">
+              <svg class="w-4 h-4 text-amberAlert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              <span>Vulnerability Detection</span>
+            </a>
+            <a href="#section-intel" onclick="closeSocSidebar()" class="soc-nav-link">
+              <svg class="w-4 h-4 text-talosIndigo shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Security Events Feed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500">
+            SOC Briefings
+          </div>
+          <nav class="space-y-0.5">
+            <a href="#podcast-module-section" onclick="closeSocSidebar()" class="soc-nav-link">
+              <svg class="w-4 h-4 text-podcastViolet shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+              <span>Audio Intel Briefings</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bottom Collector Health Card -->
+      <div class="mt-6 p-3 rounded bg-obsidian border border-borderDark text-[11px] space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-gray-400">COLLECTORS</span>
+          <span class="font-mono font-semibold text-wazuhTeal">ONLINE</span>
+        </div>
+        <div class="text-[10px] font-mono text-gray-500 leading-relaxed">
+          NCSC UK · Dark Reading · ICO · SecurityWeek · HN · NVD 2.0
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main SOC / CTI Command Centre Container -->
+    <main class="flex-1 min-w-0 max-w-[1640px] mx-auto px-3 sm:px-5 lg:px-6 py-5 space-y-5">
 
     <!-- 1. HEADER & LIVE FEED SYNC BAR -->
-    <section class="bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-5 border-b border-borderDark">
+    <section id="section-overview" class="oui-panel p-4 sm:p-5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-4 border-b border-borderDark">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-newsRose/15 text-rose-300 border border-newsRose/40">
-              <span class="w-2 h-2 rounded-full bg-newsRose animate-pulse"></span>
-              Live Threat News
+          <div class="flex flex-wrap items-center gap-1.5 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-crimsonAlert/15 text-crimsonAlert border border-crimsonAlert/35">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimsonAlert animate-pulse"></span>
+              LVL 12+ ALERTS
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emeraldPulse/15 text-emeraldPulse border border-emeraldPulse/30">
-              <span class="w-2 h-2 rounded-full bg-emeraldPulse"></span>
-              NCSC UK Advisories
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-wazuhTeal/15 text-wazuhTeal border border-wazuhTeal/35">
+              <span class="w-1.5 h-1.5 rounded-full bg-wazuhTeal"></span>
+              NCSC UK
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-talosIndigo/20 text-indigo-300 border border-talosIndigo/40">
-              <span class="w-2 h-2 rounded-full bg-talosIndigo"></span>
-              Cisco Talos Research
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-wazuhBlue/15 text-cyanAlert border border-wazuhBlue/35">
+              <span class="w-1.5 h-1.5 rounded-full bg-wazuhBlue"></span>
+              CISCO TALOS
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slateSurface text-gray-300 border border-borderDark">
-              MITRE ATT&amp;CK® v20.1 (15 Tactics)
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-slateSurface text-gray-300 border border-borderDark">
+              ATT&amp;CK® v20.1 · 15 TACTICS
             </span>
           </div>
-          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
-            UK Cyber News, Threat Intelligence &amp; MITRE ATT&amp;CK® v20.1 Mapper
+          <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-white">
+            UK Cyber Threat Intelligence &amp; MITRE ATT&amp;CK® SOC Console
           </h1>
-          <p class="text-xs sm:text-sm text-gray-400 mt-1">
-            Live UK Cyber News Stories Mapped Directly to MITRE ATT&amp;CK® v20.1 TTPs • NCSC UK • Cisco Talos • NIST NVD 2.0
+          <p class="text-xs text-gray-400 mt-1">
+            Security Event Correlation • Live UK Cyber Advisories Mapped to MITRE ATT&amp;CK® v20.1 • NCSC UK • Cisco Talos • NIST NVD 2.0
           </p>
         </div>
 
         <!-- Live NVD CVE Query Input + Export Buttons (PDF & JSON) -->
-        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
-          <div class="flex items-center bg-obsidian border border-borderDark focus-within:border-cyanAlert rounded-xl p-1">
-            <span class="pl-2.5 pr-1.5 text-[11px] font-mono text-cyanAlert font-semibold whitespace-nowrap">NVD 2.0</span>
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2">
+          <div class="flex items-center bg-obsidian border border-borderDark focus-within:border-wazuhBlue rounded p-0.5">
+            <span class="pl-2.5 pr-1.5 text-[11px] font-mono text-wazuhBlue font-semibold whitespace-nowrap">NVD 2.0</span>
             <input
               id="nvd-cve-input"
               type="text"
-              placeholder="e.g. CVE-2026-114938 or CVE-2024-3400"
-              class="bg-transparent text-xs font-mono text-white placeholder-gray-500 px-2 py-1.5 w-48 sm:w-52 outline-none"
+              placeholder="CVE-2026-114938"
+              class="bg-transparent text-xs font-mono text-white placeholder-gray-500 px-2 py-1.5 w-44 sm:w-48 outline-none"
             />
             <button
               id="nvd-lookup-btn"
               onclick="queryLiveNVD()"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyanAlert/20 hover:bg-cyanAlert hover:text-obsidian text-cyanAlert border border-cyanAlert/40 transition cursor-pointer whitespace-nowrap"
+              class="px-2.5 py-1.5 rounded text-xs font-semibold bg-wazuhBlue/15 hover:bg-wazuhBlue hover:text-obsidian text-cyanAlert border border-wazuhBlue/40 transition cursor-pointer whitespace-nowrap"
             >
               Query NVD
             </button>
@@ -238,9 +421,9 @@
             id="export-pdf-btn"
             onclick="exportDashboardPDF()"
             title="Download filtered Executive Threat Intelligence & MITRE ATT&CK v20.1 Briefing PDF"
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slateSurface hover:bg-newsRose/20 text-gray-100 hover:text-rose-200 border border-borderDark hover:border-newsRose/60 shadow-lg transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            class="px-3.5 py-2 rounded text-xs font-semibold bg-slateSurface hover:bg-[#2E303A] text-gray-100 border border-borderDark hover:border-wazuhBlue/60 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <svg class="w-4 h-4 text-newsRose" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-crimsonAlert" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5" />
             </svg>
@@ -249,135 +432,136 @@
 
           <button
             onclick="exportNavigatorJSON()"
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-emeraldPulse hover:bg-[#17b32b] text-obsidian shadow-lg shadow-emeraldPulse/20 transition flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            class="px-3.5 py-2 rounded text-xs font-semibold bg-wazuhBlue hover:bg-cyanAlert text-obsidian transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            Export ATT&amp;CK Layer (.json)
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            ATT&amp;CK Layer (.json)
           </button>
         </div>
       </div>
 
       <!-- Quick NVD Lookup Pills & Live Status Feedback Banner -->
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-borderDark text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-2.5 border-b border-borderDark text-xs">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mr-1">Quick NVD Lookup:</span>
-          <button onclick="quickNvdLookup('CVE-2026-114938')" class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-cyanAlert border border-borderDark transition cursor-pointer">CVE-2026-114938 (Java4Shell)</button>
-          <button onclick="quickNvdLookup('CVE-2026-119990')" class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-cyanAlert border border-borderDark transition cursor-pointer">CVE-2026-119990 (Win EoP)</button>
-          <button onclick="quickNvdLookup('CVE-2024-3400')" class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-gray-300 border border-borderDark transition cursor-pointer">CVE-2024-3400 (PAN-OS)</button>
-          <button onclick="quickNvdLookup('CVE-2025-53770')" class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-gray-300 border border-borderDark transition cursor-pointer">CVE-2025-53770 (SharePoint)</button>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-gray-500 mr-1">CVE Lookup:</span>
+          <button onclick="quickNvdLookup('CVE-2026-114938')" class="px-2 py-0.5 rounded font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-cyanAlert border border-borderDark transition cursor-pointer">CVE-2026-114938</button>
+          <button onclick="quickNvdLookup('CVE-2026-119990')" class="px-2 py-0.5 rounded font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-cyanAlert border border-borderDark transition cursor-pointer">CVE-2026-119990</button>
+          <button onclick="quickNvdLookup('CVE-2024-3400')" class="px-2 py-0.5 rounded font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-gray-300 border border-borderDark transition cursor-pointer">CVE-2024-3400</button>
+          <button onclick="quickNvdLookup('CVE-2025-53770')" class="px-2 py-0.5 rounded font-mono text-[11px] bg-obsidian hover:bg-slateSurface text-gray-300 border border-borderDark transition cursor-pointer">CVE-2025-53770</button>
         </div>
 
-        <div id="nvd-status-pill" class="flex items-center gap-2 px-3 py-1 rounded-lg bg-obsidian border border-borderDark text-[11px] font-mono text-gray-400">
-          <span id="nvd-status-dot" class="w-2 h-2 rounded-full bg-emeraldPulse"></span>
-          <span id="nvd-status-text">NIST NVD 2.0 API Ready • Live news and podcast feeds update independently</span>
+        <div id="nvd-status-pill" class="flex items-center gap-2 px-2.5 py-1 rounded bg-obsidian border border-borderDark text-[11px] font-mono text-gray-400">
+          <span id="nvd-status-dot" class="w-2 h-2 rounded-full bg-wazuhTeal"></span>
+          <span id="nvd-status-text">NIST NVD 2.0 Ready • Live collectors active</span>
         </div>
       </div>
 
-      <!-- 2. EXECUTIVE KPI RIBBON (5 CARDS) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 my-5">
+      <!-- 2. WAZUH EXECUTIVE METRIC TILES (5 CARDS) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-4">
         <!-- KPI 1: UK National Cyber Threat Level -->
-        <div class="bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between hover:border-amberAlert/50 transition">
+        <div class="bg-obsidian border border-borderDark border-t-2 border-t-amberAlert rounded p-3.5 flex flex-col justify-between hover:border-amberAlert/60 transition">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">UK National Cyber Level</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amberAlert/15 text-amberAlert border border-amberAlert/30">NCSC</span>
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gray-400">UK Cyber Posture</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amberAlert/15 text-amberAlert border border-amberAlert/30">NCSC</span>
           </div>
-          <div class="mt-2.5 flex items-baseline gap-2">
-            <span class="text-xl sm:text-2xl font-display font-bold text-amberAlert">SUBSTANTIAL</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-lg sm:text-xl font-display font-bold text-amberAlert">SUBSTANTIAL</span>
           </div>
-          <p class="text-[11px] text-gray-500 mt-1">1,831 UK cyber reports (NCSC Review)</p>
+          <p class="text-[11px] text-gray-500 mt-1 tabular-nums">1,831 UK reports (NCSC Review)</p>
         </div>
 
         <!-- KPI 2: Mapped UK News Incidents -->
-        <div class="bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between hover:border-newsRose/50 transition">
+        <div class="bg-obsidian border border-borderDark border-t-2 border-t-crimsonAlert rounded p-3.5 flex flex-col justify-between hover:border-crimsonAlert/60 transition">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Mapped News Stories</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-newsRose/15 text-rose-300 border border-newsRose/30">UK NEWS</span>
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gray-400">Threat Events</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-crimsonAlert/15 text-crimsonAlert border border-crimsonAlert/30">LIVE</span>
           </div>
-          <div class="mt-2.5 flex items-baseline gap-2">
-            <span id="kpi-news-count" class="text-2xl sm:text-3xl font-display font-bold text-white">7</span>
-            <span class="text-xs font-medium text-rose-300">Live feeds</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-news-count" class="text-2xl sm:text-3xl font-display font-bold text-white tabular-nums">7</span>
+            <span class="text-xs font-mono text-crimsonAlert">Ingested</span>
           </div>
-          <p class="text-[11px] text-gray-500 mt-1">Current stories from configured sources</p>
+          <p class="text-[11px] text-gray-500 mt-1">Correlated across 5 live feeds</p>
         </div>
 
         <!-- KPI 3: Active Tracked CVEs -->
-        <div class="bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between hover:border-crimsonAlert/50 transition">
+        <div class="bg-obsidian border border-borderDark border-t-2 border-t-crimsonAlert rounded p-3.5 flex flex-col justify-between hover:border-crimsonAlert/60 transition">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Active Tracked CVEs</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-crimsonAlert/15 text-crimsonAlert border border-crimsonAlert/30">NVD / KEV</span>
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gray-400">Vulnerabilities</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-crimsonAlert/15 text-crimsonAlert border border-crimsonAlert/30">NVD / KEV</span>
           </div>
-          <div class="mt-2.5 flex items-baseline gap-2">
-            <span id="kpi-cve-total" class="text-2xl sm:text-3xl font-display font-bold text-white">11</span>
-            <span id="kpi-cve-crit" class="text-xs font-mono font-semibold text-crimsonAlert">7 Critical (≥9.0)</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-cve-total" class="text-2xl sm:text-3xl font-display font-bold text-white tabular-nums">11</span>
+            <span id="kpi-cve-crit" class="text-xs font-mono font-semibold text-crimsonAlert tabular-nums">7 Critical (≥9.0)</span>
           </div>
           <p class="text-[11px] text-gray-500 mt-1">Java4Shell, Win EoP, PHP &amp; NetScaler</p>
         </div>
 
         <!-- KPI 4: Cisco Talos & NCSC Advisories -->
-        <div class="bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between hover:border-talosIndigo/50 transition">
+        <div class="bg-obsidian border border-borderDark border-t-2 border-t-talosIndigo rounded p-3.5 flex flex-col justify-between hover:border-talosIndigo/60 transition">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Talos &amp; NCSC Intel</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-talosIndigo/20 text-indigo-300 border border-talosIndigo/40">CTI</span>
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gray-400">CTI Advisories</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-talosIndigo/20 text-cyanAlert border border-talosIndigo/40">TALOS</span>
           </div>
-          <div class="mt-2.5 flex items-baseline gap-2">
-            <span id="kpi-cti-count" class="text-2xl sm:text-3xl font-display font-bold text-white">14</span>
-            <span class="text-xs font-medium text-indigo-300">18 Nov 2026</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-cti-count" class="text-2xl sm:text-3xl font-display font-bold text-white tabular-nums">14</span>
+            <span class="text-xs font-mono text-gray-400">18 Nov 2026</span>
           </div>
           <p class="text-[11px] text-gray-500 mt-1">Overlord RAT Solana C2 &amp; Snort 3</p>
         </div>
 
         <!-- KPI 5: Mapped ATT&CK v20.1 Techniques -->
-        <div class="bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between hover:border-emeraldPulse/50 transition">
+        <div class="bg-obsidian border border-borderDark border-t-2 border-t-wazuhBlue rounded p-3.5 flex flex-col justify-between hover:border-wazuhBlue/60 transition">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">ATT&amp;CK v20.1 TTPs</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slateSurface text-gray-300 border border-borderDark">15 TACTICS</span>
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-gray-400">ATT&amp;CK v20.1 TTPs</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-wazuhBlue/15 text-cyanAlert border border-wazuhBlue/35">15 TACTICS</span>
           </div>
-          <div class="mt-2.5 flex items-baseline gap-2">
-            <span id="kpi-ttp-count" class="text-2xl sm:text-3xl font-display font-bold text-emeraldPulse">28</span>
-            <span class="text-xs font-medium text-gray-300">v20.1 Enterprise</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-ttp-count" class="text-2xl sm:text-3xl font-display font-bold text-wazuhBlue tabular-nums">28</span>
+            <span class="text-xs font-mono text-wazuhTeal">Mapped</span>
           </div>
-          <p class="text-[11px] text-gray-500 mt-1">Bidirectional News ↔ MITRE Links</p>
+          <p class="text-[11px] text-gray-500 mt-1">Bidirectional Event ↔ MITRE Links</p>
         </div>
       </div>
 
-      <!-- 3. GLOBAL FILTER & MATRIX OVERLAY BAR -->
+      <!-- 3. WAZUH DQL / KQL QUERY & MATRIX OVERLAY BAR -->
       <div class="space-y-3 pt-1">
-        <div class="flex flex-col lg:flex-row gap-3">
-          <!-- Global Search Input -->
-          <div class="relative flex-1">
-            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex flex-col lg:flex-row gap-2.5">
+          <!-- DQL-styled Global Search Input -->
+          <div class="relative flex-1 flex items-center bg-obsidian border border-borderDark focus-within:border-wazuhBlue focus-within:ring-1 focus-within:ring-wazuhBlue rounded overflow-hidden transition">
+            <span class="px-2.5 py-2 bg-slateSurface border-r border-borderDark text-[11px] font-mono font-bold text-wazuhBlue select-none shrink-0">DQL</span>
+            <svg class="w-4 h-4 text-gray-400 ml-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
             <input
               id="global-search"
               type="text"
-              placeholder="Search live news, podcasts, CVEs, Talos, or ATT&CK IDs (e.g. T1195.002)..."
-              class="w-full bg-obsidian border border-borderDark focus:border-emeraldPulse focus:ring-1 focus:ring-emeraldPulse rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none transition"
+              placeholder='Filter events, CVEs, outlets, or MITRE IDs (e.g. ransomware, NCSC, T1195.002)...'
+              class="w-full bg-transparent px-2.5 py-2 text-xs sm:text-sm font-mono text-white placeholder-gray-500 outline-none"
             />
           </div>
 
           <!-- Matrix Heatmap Overlay Selector + Reset -->
           <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center bg-obsidian border border-borderDark rounded-xl p-1 gap-1 overflow-x-auto">
-              <button data-overlay="all" class="overlay-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldPulse text-obsidian transition cursor-pointer whitespace-nowrap">
-                All Active Threats
+            <div class="flex items-center bg-obsidian border border-borderDark rounded p-0.5 gap-0.5 overflow-x-auto">
+              <button data-overlay="all" class="overlay-btn px-2.5 py-1.5 rounded text-xs font-semibold bg-emeraldPulse text-obsidian transition cursor-pointer whitespace-nowrap">
+                All Threats
               </button>
-              <button data-overlay="uk-news" class="overlay-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
-                UK Cyber News Stories
+              <button data-overlay="uk-news" class="overlay-btn px-2.5 py-1.5 rounded text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+                Live News
               </button>
-              <button data-overlay="talos" class="overlay-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
-                Cisco Talos Intel
+              <button data-overlay="talos" class="overlay-btn px-2.5 py-1.5 rounded text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+                Cisco Talos
               </button>
-              <button data-overlay="ncsc" class="overlay-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
-                NCSC UK Advisories
+              <button data-overlay="ncsc" class="overlay-btn px-2.5 py-1.5 rounded text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+                NCSC UK
               </button>
-              <button data-overlay="critical-cve" class="overlay-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
-                Critical CVEs Only
+              <button data-overlay="critical-cve" class="overlay-btn px-2.5 py-1.5 rounded text-xs font-medium text-gray-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+                Critical CVEs
               </button>
             </div>
 
-            <button onclick="resetAllFilters()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slateSurface hover:bg-[#2b2f38] text-gray-300 border border-borderDark transition flex items-center gap-1.5 cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <button onclick="resetAllFilters()" class="px-3 py-2 rounded text-xs font-medium bg-slateSurface hover:bg-[#2E303A] text-gray-200 border border-borderDark transition flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-wazuhBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
               Reset
             </button>
           </div>
@@ -421,8 +605,8 @@
     </section>
 
     <!-- Dashboard analytics charts -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-8 bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl">
+    <section id="section-analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 oui-panel p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-white">15-Tactic ATT&amp;CK v20.1 Threat Exposure Distribution</h3>
@@ -437,7 +621,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-4 bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between">
+      <div class="lg:col-span-4 oui-panel p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-white">Live Source &amp; CVE Attribution</h3>
           <p class="text-xs text-gray-400 mb-3">Current story counts by live source and Cisco Talos CVEs</p>
@@ -449,7 +633,7 @@
     </section>
 
     <!-- 4. NEWS-TO-MITRE ATT&CK MAPPING STRIP (LIVE STORIES) -->
-    <section class="bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl">
+    <section id="section-news" class="oui-panel p-4 sm:p-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -477,7 +661,7 @@
     </section>
 
     <!-- 5. FULL 15-TACTIC MITRE ATT&CK v20.1 ENTERPRISE MATRIX HEATMAP -->
-    <section id="matrix-section" class="bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl">
+    <section id="matrix-section" class="oui-panel p-4 sm:p-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -515,10 +699,10 @@
     </section>
 
     <!-- 6. DUAL-STREAM INTELLIGENCE & PRIORITISED CVE TRACKER WORKSPACE -->
-    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
       
       <!-- PANEL A (Left 7 Cols): Prioritised CVE & Vulnerability Tracker Table -->
-      <div class="xl:col-span-7 bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col">
+      <div id="section-cve" class="xl:col-span-7 oui-panel p-4 sm:p-5 flex flex-col">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-borderDark">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
@@ -562,7 +746,7 @@
       </div>
 
       <!-- PANEL B (Right 5 Cols): Unified News & Threat Intelligence Feed -->
-      <div class="xl:col-span-5 bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col">
+      <div id="section-intel" class="xl:col-span-5 oui-panel p-4 sm:p-5 flex flex-col">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-borderDark">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
@@ -598,7 +782,7 @@
     </section>
 
     <!-- 6B. CYBER THREAT INTELLIGENCE & NARRATIVE PODCAST FEED MODULE -->
-    <section id="podcast-module-section" class="bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+    <section id="podcast-module-section" class="oui-panel p-4 sm:p-5 space-y-4">
       <!-- Header & RSS Sync Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-borderDark">
         <div>
@@ -838,8 +1022,9 @@
     </section>
 
   </main>
+  </div>
 
-  <!-- 8. INTERACTIVE SLIDE-OVER INSPECTOR DRAWER (NEWS, TECHNIQUE, CVE & MITIGATION DETAILS) -->
+  <!-- 8. INTERACTIVE SLIDE-OVER INSPECTOR DRAWER (WAZUH OUI FLYOUT) -->
   <div id="inspector-backdrop" onclick="closeInspector()" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-40 hidden opacity-0 drawer-backdrop"></div>
   
   <aside id="inspector-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[560px] lg:w-[660px] bg-charcoal border-l border-borderDark z-50 transform translate-x-full drawer-panel flex flex-col shadow-2xl">
@@ -865,7 +1050,7 @@
       <button id="insp-copy-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slateSurface hover:bg-gray-700 text-gray-200 border border-borderDark transition cursor-pointer">
         Copy News-to-MITRE &amp; Remediation Brief
       </button>
-      <button onclick="closeInspector()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emeraldPulse text-obsidian hover:bg-[#17b32b] transition cursor-pointer">
+      <button onclick="closeInspector()" class="px-4 py-2 rounded text-xs font-semibold bg-wazuhBlue text-obsidian hover:bg-cyanAlert transition cursor-pointer">
         Close Inspector
       </button>
     </div>
@@ -3636,10 +3821,10 @@
           datasets: [{
             label: 'Threat Exposure Score',
             data: computeTacticWeights(),
-            backgroundColor: TACTICS_V20.map(t => (t.id === 'TA0005' || t.id === 'TA0112') ? 'rgba(27, 202, 50, 0.85)' : 'rgba(244, 63, 94, 0.8)'),
-            borderColor: TACTICS_V20.map(t => (t.id === 'TA0005' || t.id === 'TA0112') ? '#1bca32' : '#F43F5E'),
+            backgroundColor: TACTICS_V20.map(t => (t.id === 'TA0005' || t.id === 'TA0112') ? 'rgba(27, 202, 50, 0.88)' : 'rgba(255, 95, 87, 0.76)'),
+            borderColor: TACTICS_V20.map(t => (t.id === 'TA0005' || t.id === 'TA0112') ? '#1BCA32' : '#FF5F57'),
             borderWidth: 1,
-            borderRadius: 5
+            borderRadius: 3
           }]
         },
         options: {
@@ -3647,8 +3832,8 @@
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 40, minRotation: 30 } },
-            y: { beginAtZero: true, grid: { color: '#262930' }, ticks: { stepSize: 2, font: { size: 10 } } }
+            x: { grid: { display: false }, ticks: { color: '#CFCFCF', font: { size: 10 }, maxRotation: 40, minRotation: 30 } },
+            y: { beginAtZero: true, grid: { color: '#2E2E2E' }, ticks: { color: '#CFCFCF', stepSize: 2, font: { size: 10 } } }
           }
         }
       });
@@ -3660,17 +3845,17 @@
           labels: [...NEWS_FEEDS.map(feed => feed.source), 'Cisco Talos CVEs'],
           datasets: [{
             data: [...NEWS_FEEDS.map(feed => INTEL_FEED.filter(item => item.source === feed.source).length), CVE_REGISTER.filter(cve => cve.source === 'Cisco Talos').length],
-            backgroundColor: ['#F43F5E', '#1bca32', '#06B6D4', '#F59E0B', '#A855F7', '#6366F1'],
-            borderColor: '#1a1a1a',
-            borderWidth: 3
+            backgroundColor: ['#1BCA32', '#FF5F57', '#FEBC2E', '#28C840', '#A855F7', '#8B8B8B'],
+            borderColor: '#1C1C1C',
+            borderWidth: 2
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '65%',
+          cutout: '66%',
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }
+            legend: { position: 'bottom', labels: { color: '#CFCFCF', boxWidth: 10, font: { size: 11 } } }
           }
         }
       });
@@ -4161,13 +4346,48 @@
     }
 
     // =========================================================================
-    // 14. TOAST FEEDBACK HELPER
+    // 14. WAZUH SOC SHELL HELPERS (UTC CLOCK, SIDEBAR & TOASTS)
     // =========================================================================
+    function toggleSocSidebar() {
+      const sb = document.getElementById('soc-sidebar');
+      const bd = document.getElementById('soc-sidebar-backdrop');
+      if (!sb) return;
+      const open = sb.classList.contains('-translate-x-full');
+      sb.classList.toggle('-translate-x-full', !open);
+      if (bd) bd.classList.toggle('hidden', !open);
+    }
+
+    function closeSocSidebar() {
+      const sb = document.getElementById('soc-sidebar');
+      const bd = document.getElementById('soc-sidebar-backdrop');
+      if (sb && window.innerWidth < 1024) sb.classList.add('-translate-x-full');
+      if (bd) bd.classList.add('hidden');
+    }
+
+    (function initSocShell() {
+      const clock = document.getElementById('soc-utc-clock');
+      function tick() {
+        if (!clock) return;
+        const d = new Date();
+        clock.textContent = d.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      const links = Array.from(document.querySelectorAll('.soc-nav-link'));
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        });
+      });
+    })();
+
     function showToast(msg) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-charcoal border border-emeraldPulse/60 text-xs font-medium text-white shadow-2xl transition-all duration-300';
-      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emeraldPulse shrink-0"></span><span>${msg}</span>`;
+      el.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded bg-charcoal border border-wazuhBlue/60 text-xs font-medium text-white shadow-2xl transition-all duration-300';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-wazuhBlue shrink-0"></span><span>${msg}</span>`;
       container.appendChild(el);
       setTimeout(() => {
         el.classList.add('opacity-0', 'translate-y-2');

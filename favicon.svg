@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 60 60">
-  <!-- Threat Feed icon (same artwork as the Android app). Author: Saeed Ahmed -->
+  <!-- Threat Feed SOC Shield & Telemetry icon in saeedahmed40.com palette. Author: Saeed Ahmed -->
   <rect x="24" y="24" width="60" height="60" rx="13" fill="#141414"/>
-  <path fill="#1C1C1C" stroke="#2E2E2E" stroke-width="1.5" d="M33,36 h42 a4,4 0 0 1 4,4 v28 a4,4 0 0 1 -4,4 h-42 a4,4 0 0 1 -4,-4 v-28 a4,4 0 0 1 4,-4 z"/>
-  <path fill="#232323" d="M33,36 h42 a4,4 0 0 1 4,4 v3 h-50 v-3 a4,4 0 0 1 4,-4 z"/>
-  <circle cx="34.5" cy="39.5" r="1.4" fill="#FF5F57"/>
-  <circle cx="38.8" cy="39.5" r="1.4" fill="#FEBC2E"/>
-  <circle cx="43.1" cy="39.5" r="1.4" fill="#28C840"/>
-  <path fill="none" stroke="#1BCA32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M38,50 L45,56 L38,62"/>
-  <rect x="49" y="60" width="13" height="3.2" fill="#1BCA32"/>
-  <path fill="none" stroke="#1BCA32" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M58,52 L63,52 L65.5,47 L68.5,57 L70.5,52 L74,52"/>
+  <path fill="#1C1C1C" stroke="#1BCA32" stroke-width="2.4" stroke-linejoin="round"
+        d="M54,32 L72,39 V53 C72,64 64.5,72.5 54,77 C43.5,72.5 36,64 36,53 V39 Z"/>
+  <path fill="none" stroke="#1BCA32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+        d="M41.5,54 H47 L50.5,46 L55.5,62 L59,54 H66.5"/>
+  <circle cx="66.5" cy="54" r="2.1" fill="#28C840"/>
 </svg>
