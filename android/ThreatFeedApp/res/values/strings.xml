@@ -4,6 +4,7 @@
     <string name="shortcut_group_navigation">Threat Feed</string>
     <string name="shortcut_reload">Reload feed</string>
     <string name="shortcut_search">Search threats</string>
+    <string name="shortcut_anki">Open Anki Cyber Dojo</string>
     <string name="shortcut_back">Navigate back</string>
     <string name="shortcut_forward">Navigate forward</string>
     <string name="shortcut_home">Go to home dashboard</string>
@@ -11,6 +12,7 @@
     <string name="shortcut_zoom_out">Zoom out</string>
     <string name="shortcut_zoom_reset">Reset zoom</string>
     <string name="msg_no_app_for_link">No app can open this link</string>
+    <string name="msg_no_file_picker">No file picker available to import Anki decks</string>
     <string name="msg_downloading">Downloading %1$s</string>
     <string name="msg_saved">Saved %1$s to %2$s</string>
     <string name="msg_download_failed">Download failed: %1$s</string>

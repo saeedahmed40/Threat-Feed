@@ -189,6 +189,59 @@
     .eq-bar:nth-child(3) { animation-delay: 0.4s; }
     .eq-bar:nth-child(4) { animation-delay: 0.15s; }
 
+    /* Anki Cyber Dojo styles & native dialog backdrop */
+    .anki-card-prose code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background-color: #141414;
+      color: #22DF3B;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid #2E2E2E;
+    }
+    .anki-card-prose pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      background-color: #141414;
+      padding: 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #2E2E2E;
+      overflow-x: auto;
+      margin: 0.5rem 0;
+    }
+    .anki-card-prose ul, .anki-card-prose ol {
+      padding-left: 1.25rem;
+      margin: 0.35rem 0;
+    }
+    .anki-card-prose ul { list-style-type: disc; }
+    .anki-card-prose ol { list-style-type: decimal; }
+
+    .anki-health-ticks {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(10% - 1px),
+        rgba(20, 20, 20, 0.55) calc(10% - 1px),
+        rgba(20, 20, 20, 0.55) 10%
+      );
+    }
+
+    dialog#anki-card-modal::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(3px);
+    }
+
+    @keyframes ankiReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: ankiReveal 0.18s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in { animation: none !important; }
+    }
+
     /* Print-friendly fallback styling if user prints directly via browser */
     @media print {
       @page {
@@ -274,21 +327,50 @@
       </nav>
     </div>
 
-    <!-- Right SIEM Telemetry Strip -->
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-obsidian border border-borderDark text-[11px] font-mono text-wazuhTeal">
-        <span class="w-2 h-2 rounded-full bg-wazuhTeal animate-pulse"></span>
-        <span>INDEXER ACTIVE</span>
-      </div>
-      <div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded bg-obsidian border border-borderDark text-[11px] font-mono text-gray-300 tabular-nums">
+    <!-- Right SIEM Telemetry Strip + Live Cyber Knowledge Health & TryHackMe Rank HUD -->
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <a
+        href="#section-anki"
+        title="Cyber Knowledge Health & TryHackMe-style Points — Jump to Anki Cyber Dojo"
+        class="flex items-center gap-2 px-2.5 py-1 rounded bg-obsidian hover:bg-slateSurface border border-borderDark hover:border-emeraldPulse/60 transition"
+      >
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-gray-400 hidden sm:inline">HP</span>
+          <div
+            id="hud-hp-progressbar"
+            role="progressbar"
+            aria-label="Cyber Knowledge Health"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="62"
+            class="w-14 sm:w-16 h-2 rounded-full bg-slateSurface border border-borderDark overflow-hidden"
+          >
+            <div id="hud-hp-fill" class="h-full rounded-full bg-emeraldPulse transition-all duration-500" style="width:62%"></div>
+          </div>
+          <span id="hud-hp-val" class="font-mono text-[11px] font-bold text-emeraldPulse tabular-nums">62%</span>
+        </div>
+        <span class="text-borderDark hidden sm:inline">|</span>
+        <span class="hidden md:inline-flex items-center gap-1 font-mono text-[11px] text-amberAlert font-semibold tabular-nums" title="Daily Learning Streak">
+          <span aria-hidden="true">🔥</span><span id="hud-streak-val">0d</span>
+        </span>
+        <span class="text-borderDark hidden md:inline">|</span>
+        <span id="hud-xp-val" class="hidden sm:inline font-mono text-[11px] font-bold text-white tabular-nums">0 PTS</span>
+      </a>
+
+      <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded bg-obsidian border border-borderDark text-[11px] font-mono text-gray-300 tabular-nums">
         <svg class="w-3.5 h-3.5 text-wazuhBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
         <span id="soc-utc-clock">UTC SYNCING…</span>
       </div>
-      <span class="px-2 py-1 rounded bg-wazuhBlue/15 border border-wazuhBlue/40 text-[11px] font-mono font-semibold text-cyanAlert">
-        SOC TIER-2
-      </span>
+      <a
+        href="#section-anki"
+        id="hud-rank-badge"
+        title="Current TryHackMe-style Cyber Operator Rank"
+        class="px-2 py-1 rounded bg-wazuhBlue/15 hover:bg-wazuhBlue/25 border border-wazuhBlue/40 text-[11px] font-mono font-semibold text-cyanAlert transition whitespace-nowrap"
+      >
+        [0x1] NEOPHYTE
+      </a>
     </div>
   </header>
 
@@ -337,6 +419,21 @@
             <a href="#section-intel" onclick="closeSocSidebar()" class="soc-nav-link">
               <svg class="w-4 h-4 text-talosIndigo shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Security Events Feed</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500">
+            Cyber Training
+          </div>
+          <nav class="space-y-0.5">
+            <a href="#section-anki" onclick="closeSocSidebar()" class="soc-nav-link justify-between">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <svg class="w-4 h-4 text-emeraldPulse shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span class="truncate">Anki Cyber Dojo</span>
+              </span>
+              <span id="sidebar-anki-due-badge" class="px-1.5 py-0.2 rounded font-mono text-[10px] font-bold bg-emeraldPulse/15 text-emeraldPulse border border-emeraldPulse/35 tabular-nums">0</span>
             </a>
           </nav>
         </div>
@@ -600,6 +697,296 @@
             <button data-sector="Critical National Infrastructure" class="sector-pill px-2.5 py-1 rounded-full text-xs font-medium bg-obsidian text-gray-400 border border-borderDark hover:border-gray-500 transition cursor-pointer">CNI / OT / Food</button>
             <button data-sector="Enterprise / SME IT" class="sector-pill px-2.5 py-1 rounded-full text-xs font-medium bg-obsidian text-gray-400 border border-borderDark hover:border-gray-500 transition cursor-pointer">Retail / Telecom / SME</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. ANKI CYBER KNOWLEDGE DOJO — HEALTH BAR, TRYHACKME POINTS & DECK STUDY -->
+    <section id="section-anki" class="oui-panel p-4 sm:p-5 space-y-4">
+      <!-- Dojo Header & Toolbar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-borderDark">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldPulse animate-pulse"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Anki Cyber Knowledge Dojo &amp; Readiness HUD</h2>
+            <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded bg-emeraldPulse/15 text-emeraldPulse border border-emeraldPulse/35">
+              SM-2 Spaced Repetition · .apkg / .txt / .csv
+            </span>
+          </div>
+          <p class="text-xs text-gray-400 mt-0.5">
+            Import real Anki decks or drill built-in MITRE ATT&amp;CK®, CVE &amp; UK NCSC cards. Maintain your Cyber Knowledge Health Bar and climb the TryHackMe-style hex rank ladder.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="anki-live-feedback" aria-live="polite" class="opacity-0 inline-flex items-center px-2.5 py-1 rounded text-[11px] font-mono font-bold border border-transparent transition-all"></span>
+          <span id="anki-queue-pill" class="px-2.5 py-1.5 rounded text-[11px] font-mono font-semibold bg-obsidian border border-borderDark text-emeraldPulse tabular-nums">
+            0 cards due
+          </span>
+          <button
+            type="button"
+            onclick="AnkiDojo.openAddModal()"
+            class="px-3 py-1.5 rounded text-xs font-semibold bg-emeraldPulse hover:bg-cyanAlert text-obsidian transition cursor-pointer whitespace-nowrap"
+          >
+            + Add Card / Deck
+          </button>
+          <button
+            type="button"
+            onclick="AnkiDojo.exportAnkiTxt()"
+            title="Export selected deck to Anki Desktop/Mobile (.txt)"
+            class="px-2.5 py-1.5 rounded text-xs font-medium bg-slateSurface hover:bg-[#2E303A] text-gray-200 border border-borderDark transition cursor-pointer whitespace-nowrap"
+          >
+            Export Anki .txt
+          </button>
+          <button
+            type="button"
+            onclick="AnkiDojo.exportBackupJson()"
+            title="Download full backup of decks, cards, XP, and streaks (.json)"
+            class="px-2.5 py-1.5 rounded text-xs font-medium bg-slateSurface hover:bg-[#2E303A] text-gray-200 border border-borderDark transition cursor-pointer whitespace-nowrap"
+          >
+            Backup .json
+          </button>
+          <button
+            type="button"
+            onclick="AnkiDojo.resetProgress()"
+            title="Reset review schedules, Knowledge Health, and XP"
+            class="px-2.5 py-1.5 rounded text-xs font-medium bg-obsidian hover:bg-crimsonAlert/15 text-gray-400 hover:text-crimsonAlert border border-borderDark hover:border-crimsonAlert/40 transition cursor-pointer whitespace-nowrap"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- ROW 1: CYBER KNOWLEDGE HEALTH BAR (7 COLS) + TRYHACKME-STYLE POINTS & RANK HUD (5 COLS) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <!-- Cyber Knowledge Health Bar Panel -->
+        <div id="anki-health-bar-wrap" class="xl:col-span-7 bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emeraldPulse shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-gray-200">Cyber Knowledge Health Bar</span>
+                <span id="anki-health-status" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyanAlert/15 text-cyanAlert border border-cyanAlert/40">
+                  OPERATIONAL
+                </span>
+              </div>
+              <p class="text-[11px] text-gray-400 mt-0.5">
+                Live memory integrity computed from retention accuracy, mastered decks, overdue card decay &amp; daily shield.
+              </p>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="anki-health-score" class="text-2xl sm:text-3xl font-display font-extrabold text-emeraldPulse tabular-nums">62%</span>
+              <span class="text-[10px] font-mono text-gray-500">/ 100 HP</span>
+            </div>
+          </div>
+
+          <!-- Tactical Segmented Health Progress Bar -->
+          <div class="space-y-1.5">
+            <div
+              id="anki-health-progressbar"
+              role="progressbar"
+              aria-label="User Cyber Knowledge Health Percentage"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="62"
+              class="relative w-full h-5 rounded-md bg-charcoal border border-borderDark overflow-hidden p-0.5"
+            >
+              <div id="anki-health-fill" class="h-full rounded bg-gradient-to-r from-emeraldMuted via-emeraldPulse to-cyanAlert transition-all duration-500" style="width:62%"></div>
+              <div class="pointer-events-none absolute inset-0 anki-health-ticks"></div>
+            </div>
+            <div class="flex justify-between text-[9px] font-mono text-gray-500 px-0.5">
+              <span>0% CRITICAL</span>
+              <span>30% DEGRADED</span>
+              <span>55% OPERATIONAL</span>
+              <span>80% HARDENED</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <!-- Health Sub-Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+            <div class="px-2.5 py-2 rounded-lg bg-charcoal border border-borderDark">
+              <div class="text-[9px] font-mono uppercase text-gray-500">Retention Rate</div>
+              <div id="anki-health-retention" class="text-xs font-mono font-bold text-white mt-0.5 tabular-nums">Calibrating</div>
+            </div>
+            <div class="px-2.5 py-2 rounded-lg bg-charcoal border border-borderDark">
+              <div class="text-[9px] font-mono uppercase text-gray-500">Memory Decay</div>
+              <div id="anki-health-decay" class="text-xs font-mono font-bold text-emeraldPulse mt-0.5 tabular-nums">0 overdue</div>
+            </div>
+            <div class="px-2.5 py-2 rounded-lg bg-charcoal border border-borderDark">
+              <div class="text-[9px] font-mono uppercase text-gray-500">Cards Mastered</div>
+              <div id="anki-health-mastered" class="text-xs font-mono font-bold text-white mt-0.5 tabular-nums">0 / 0</div>
+            </div>
+            <div class="px-2.5 py-2 rounded-lg bg-charcoal border border-borderDark">
+              <div class="text-[9px] font-mono uppercase text-gray-500">Daily Shield</div>
+              <div id="anki-health-shield" class="text-xs font-mono font-semibold text-gray-300 mt-0.5 tabular-nums">0/10 cards</div>
+            </div>
+          </div>
+
+          <!-- Interactive Health Check Challenge: Latest News -> Cyber Mitigations & Ethical Hacking -->
+          <div class="pt-3 mt-1 border-t border-borderDark space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emeraldPulse">⚡ Latest News Health Check</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-hqcat="all" onclick="AnkiDojo.setHealthQuizCategory('all')" class="health-quiz-cat-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emeraldPulse/20 text-emeraldPulse border border-emeraldPulse/45 cursor-pointer">All News</button>
+                  <button type="button" data-hqcat="mitigation" onclick="AnkiDojo.setHealthQuizCategory('mitigation')" class="health-quiz-cat-btn px-2 py-0.5 rounded text-[10px] font-mono text-gray-400 hover:text-white bg-obsidian border border-borderDark cursor-pointer">Mitigations</button>
+                  <button type="button" data-hqcat="ethical-hacking" onclick="AnkiDojo.setHealthQuizCategory('ethical-hacking')" class="health-quiz-cat-btn px-2 py-0.5 rounded text-[10px] font-mono text-gray-400 hover:text-white bg-obsidian border border-borderDark cursor-pointer">Ethical Hacking</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="anki-health-quiz-stats" class="text-[10px] font-mono text-gray-400 tabular-nums">Syncing live news… · +30 PTS &amp; +HP</span>
+                <button
+                  id="anki-health-quiz-toggle"
+                  type="button"
+                  onclick="AnkiDojo.toggleHealthQuiz()"
+                  class="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal hover:bg-slateSurface text-gray-300 border border-borderDark cursor-pointer"
+                >
+                  Hide Check ▲
+                </button>
+              </div>
+            </div>
+
+            <div id="anki-health-quiz-body" class="p-3.5 rounded-lg bg-charcoal/90 border border-borderDark">
+              <!-- Populated dynamically via anki.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TryHackMe-Style Rank, Points & Streak Card -->
+        <div class="xl:col-span-5 bg-obsidian border border-borderDark rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="anki-rank-hex" class="px-2 py-0.5 rounded font-mono text-xs font-extrabold bg-emeraldPulse/15 text-emeraldPulse border border-emeraldPulse/40">[0x1]</span>
+                <h3 id="anki-rank-title" class="text-base font-bold text-white">Neophyte</h3>
+                <span id="anki-rank-top" class="px-1.5 py-0.5 rounded font-mono text-[10px] bg-slateSurface text-gray-300 border border-borderDark">Top 90%</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <span id="anki-xp-total" class="text-lg font-display font-extrabold text-white tabular-nums">0 PTS</span>
+                <span id="anki-combo-badge" class="px-2 py-0.5 rounded text-[10px] font-mono bg-slateSurface text-gray-300 border border-borderDark">1.0x XP</span>
+              </div>
+            </div>
+
+            <!-- Flame Streak Pill -->
+            <div class="px-3 py-2 rounded-lg bg-charcoal border border-amberAlert/35 text-right shrink-0">
+              <div class="text-[9px] font-mono uppercase tracking-wider text-gray-400">Streak</div>
+              <div class="flex items-center gap-1 text-sm font-mono font-extrabold text-amberAlert tabular-nums">
+                <span aria-hidden="true">🔥</span>
+                <span id="anki-streak-count">0 Days</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rank XP Progress Bar -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] font-mono text-gray-400">
+              <span>Next Rank Progress</span>
+              <span id="anki-xp-next" class="text-emeraldPulse tabular-nums">250 pts to [0x2] Script Kiddie</span>
+            </div>
+            <div
+              id="anki-xp-progressbar"
+              role="progressbar"
+              aria-label="Rank Points Progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              class="w-full h-2.5 rounded-full bg-charcoal border border-borderDark overflow-hidden"
+            >
+              <div id="anki-xp-fill" class="h-full rounded-full bg-gradient-to-r from-emeraldPulse to-podcastViolet transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- 7-Day Activity Strip -->
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-gray-500 mb-1.5">
+              <span>7-Day Review Activity</span>
+              <span>Daily Mission: +100 PTS at 10 cards</span>
+            </div>
+            <div id="anki-7day-strip" class="grid grid-cols-7 gap-1.5">
+              <!-- Populated via anki.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 2: FLASHCARD STUDY STAGE (7 COLS) + DECK LIBRARY & ANKI IMPORTER (5 COLS) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <!-- Flashcard Stage -->
+        <div id="anki-study-stage" class="xl:col-span-7">
+          <!-- Populated dynamically via anki.js -->
+        </div>
+
+        <!-- Deck Manager, Dropzone Importer & Card Browser -->
+        <div class="xl:col-span-5 flex flex-col gap-3">
+          <!-- Real Anki Deck Importer Dropzone -->
+          <label
+            id="anki-dropzone"
+            for="anki-file-input"
+            class="block p-3.5 rounded-xl bg-obsidian border border-dashed border-borderDark hover:border-emeraldPulse/70 transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emeraldPulse/15 border border-emeraldPulse/35 text-emeraldPulse flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-white">Import Anki Deck (.apkg, .txt, .tsv, .csv, .json)</div>
+                <div class="text-[11px] text-gray-400">Drag &amp; drop an Anki package or plain-text export here — earns +25 XP.</div>
+                <div id="anki-import-status" class="text-[10px] font-mono text-gray-500 mt-0.5">Supports Basic &amp; Cloze {{c1::...}} cards locally in browser.</div>
+              </div>
+            </div>
+            <input id="anki-file-input" type="file" accept=".apkg,.txt,.tsv,.csv,.json" class="sr-only" />
+          </label>
+
+          <!-- Decks / Browse Cards Tabs -->
+          <div class="flex-1 bg-obsidian/50 border border-borderDark rounded-xl p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="anki-tab-decks" type="button" onclick="AnkiDojo.switchManageTab('decks')" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-emeraldPulse/20 text-emeraldPulse border border-emeraldPulse/40 cursor-pointer">
+                  Decks
+                </button>
+                <button id="anki-tab-browse" type="button" onclick="AnkiDojo.switchManageTab('browse')" class="px-2.5 py-1 rounded text-[11px] font-medium text-gray-400 hover:text-white cursor-pointer">
+                  Browse Cards
+                </button>
+              </div>
+              <span class="text-[10px] font-mono text-gray-500">Click deck to study</span>
+            </div>
+
+            <!-- Deck List -->
+            <div id="anki-panel-decks">
+              <div id="anki-deck-list" class="space-y-2 max-h-[250px] overflow-y-auto pr-1 matrix-scroll">
+                <!-- Populated dynamically via anki.js -->
+              </div>
+            </div>
+
+            <!-- Browse Cards -->
+            <div id="anki-panel-browse" class="hidden space-y-2">
+              <input
+                id="anki-browse-search"
+                type="text"
+                placeholder="Search cards or #tags in selected deck..."
+                class="w-full px-2.5 py-1.5 rounded bg-obsidian border border-borderDark focus:border-emeraldPulse text-xs font-mono text-white placeholder-gray-500 outline-none"
+              />
+              <div id="anki-browse-list" class="space-y-1.5 max-h-[210px] overflow-y-auto pr-1 matrix-scroll">
+                <!-- Populated dynamically via anki.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: TRYHACKME-STYLE CYBER BADGES STRIP -->
+      <div class="pt-3 border-t border-borderDark">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">Operator Achievements &amp; Badges</span>
+          <span class="text-[10px] font-mono text-gray-500">Hover badges for unlock criteria</span>
+        </div>
+        <div id="anki-badges-grid" class="flex flex-wrap gap-1.5">
+          <!-- Populated dynamically via anki.js -->
         </div>
       </div>
     </section>
@@ -1046,15 +1433,73 @@
     </div>
 
     <!-- Drawer Footer -->
-    <div class="p-4 border-t border-borderDark bg-obsidian/90 flex items-center justify-between gap-3">
-      <button id="insp-copy-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slateSurface hover:bg-gray-700 text-gray-200 border border-borderDark transition cursor-pointer">
-        Copy News-to-MITRE &amp; Remediation Brief
-      </button>
+    <div class="p-4 border-t border-borderDark bg-obsidian/90 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="insp-copy-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slateSurface hover:bg-gray-700 text-gray-200 border border-borderDark transition cursor-pointer">
+          Copy Brief
+        </button>
+        <button id="insp-anki-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emeraldPulse/15 hover:bg-emeraldPulse text-emeraldPulse hover:text-obsidian border border-emeraldPulse/40 transition cursor-pointer">
+          + Add to Anki (+10 XP)
+        </button>
+      </div>
       <button onclick="closeInspector()" class="px-4 py-2 rounded text-xs font-semibold bg-wazuhBlue text-obsidian hover:bg-cyanAlert transition cursor-pointer">
         Close Inspector
       </button>
     </div>
   </aside>
+
+  <!-- NATIVE DIALOG MODAL: CREATE CUSTOM ANKI FLASHCARD / DECK -->
+  <dialog
+    id="anki-card-modal"
+    onclick="if (event.target === this) AnkiDojo.closeAddModal()"
+    class="m-auto w-[92vw] max-w-lg rounded-xl bg-charcoal text-white border border-borderDark p-0 shadow-2xl"
+  >
+    <form id="anki-add-card-form" class="p-5 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-borderDark">
+        <div>
+          <h3 class="text-base font-bold text-white">Add Anki Flashcard</h3>
+          <p class="text-[11px] text-gray-400">Supports Basic Front/Back and Anki Cloze syntax <code class="font-mono text-emeraldPulse">{{c1::answer::hint}}</code>.</p>
+        </div>
+        <button type="button" onclick="AnkiDojo.closeAddModal()" aria-label="Close modal" class="p-1.5 rounded-lg bg-slateSurface hover:bg-gray-700 text-gray-300 cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="anki-new-card-deck" class="block text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1">Target Deck</label>
+          <select id="anki-new-card-deck" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark focus:border-emeraldPulse text-xs text-white outline-none"></select>
+        </div>
+
+        <div id="anki-new-deck-wrap" class="hidden">
+          <label for="anki-new-deck-name" class="block text-[11px] font-mono uppercase tracking-wider text-emeraldPulse mb-1">New Deck Name</label>
+          <input id="anki-new-deck-name" type="text" placeholder="e.g. Blue Team Detection Engineering" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-emeraldPulse/50 text-xs text-white placeholder-gray-500 outline-none" />
+        </div>
+
+        <div>
+          <label for="anki-new-card-front" class="block text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1">Front (Question or Cloze Prompt)</label>
+          <textarea id="anki-new-card-front" rows="3" required placeholder="e.g. Which MITRE ATT&CK v20 tactic covers disabling EDR tools? Or: Cyber Essentials SLA is {{c1::14 days::window}}." class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark focus:border-emeraldPulse text-xs text-white placeholder-gray-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="anki-new-card-back" class="block text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1">Back (Answer / Extra Context)</label>
+          <textarea id="anki-new-card-back" rows="3" placeholder="TA0112 Defense Impairment (T1562.001) — monitor EDR sensor health and enforce Tamper Protection." class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark focus:border-emeraldPulse text-xs text-white placeholder-gray-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="anki-new-card-tags" class="block text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1">Tags (comma or space separated)</label>
+          <input id="anki-new-card-tags" type="text" placeholder="MITRE NCSC SOC-Triage" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark focus:border-emeraldPulse text-xs font-mono text-white placeholder-gray-500 outline-none" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-borderDark">
+        <button type="button" onclick="AnkiDojo.closeAddModal()" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-slateSurface hover:bg-gray-700 text-gray-300 border border-borderDark cursor-pointer">
+          Cancel
+        </button>
+        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-bold bg-emeraldPulse hover:bg-cyanAlert text-obsidian transition cursor-pointer">
+          Save Card (+10 XP)
+        </button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- JAVASCRIPT DATA & APPLICATION LOGIC -->
   <script>
@@ -1643,6 +2088,9 @@
       if (button) button.disabled = false;
       newsSyncInProgress = false;
       renderAll();
+      if (window.AnkiDojo && typeof window.AnkiDojo.onLiveNewsUpdated === 'function') {
+        window.AnkiDojo.onLiveNewsUpdated();
+      }
       if (!silent) showToast(failedSources.length
         ? `News refreshed with some sources unavailable: ${failedSources.join(', ')}.`
         : `News refreshed from ${NEWS_FEEDS.length} live sources (${itemCount} stories).`);
@@ -3596,6 +4044,16 @@
       `;
 
       document.getElementById('insp-copy-btn').onclick = () => copyBrief(`[${ep.show} ${ep.episodeNum} | ${ep.date}] ${ep.title}\nHost: ${ep.host}\n${ep.summary}\nMapped TTPs: ${ep.techniques.join(', ')}`);
+      const ankiBtn = document.getElementById('insp-anki-btn');
+      if (ankiBtn && window.AnkiDojo) {
+        ankiBtn.onclick = () => window.AnkiDojo.createCardFromIntel({
+          front: `<b>${escapeHtml(ep.show)} (${escapeHtml(ep.episodeNum)})</b>: ${escapeHtml(ep.title)}<br><br>What key threat activity and ATT&amp;CK TTPs were covered?`,
+          back: `${escapeHtml(ep.summary)}<br><br><b>Mapped TTPs:</b> <code>${escapeHtml((ep.techniques || []).join(', ') || 'Manual review')}</code>`,
+          tags: ['Podcast', ep.show.replace(/\s+/g, '-'), ...(ep.techniques || []).slice(0, 3)],
+          label: `${ep.show} ${ep.episodeNum}`
+        });
+        window.AnkiDojo.awardReconXp(`pod-${ep.id}`, ep.title);
+      }
       showDrawer();
     }
 
@@ -3637,6 +4095,16 @@
       `;
 
       document.getElementById('insp-copy-btn').onclick = () => copyBrief(`${cve.cveId} (${cve.alias}) | CVSS ${cve.cvss} | ${cve.snortSid}\n${cve.summary}\nNCSC SLA: ${cve.mitigations.ncscSla}\nDefender: ${cve.mitigations.defender}\nSnort: ${cve.mitigations.snort}`);
+      const ankiBtn = document.getElementById('insp-anki-btn');
+      if (ankiBtn && window.AnkiDojo) {
+        ankiBtn.onclick = () => window.AnkiDojo.createCardFromIntel({
+          front: `<b>${escapeHtml(cve.cveId)}</b> — ${escapeHtml(cve.alias)}<br><br>Product: <i>${escapeHtml(cve.vendorProduct)}</i><br>What is the CVSS score, Snort 3 SID, TTPs &amp; remediation?`,
+          back: `<b>CVSS v${escapeHtml(cve.cvssVersion)}:</b> ${Number(cve.cvss).toFixed(1)} (${escapeHtml(cve.severity)}) · <b>Status:</b> ${escapeHtml(cve.status)}<br><b>Snort 3:</b> <code>${escapeHtml(cve.snortSid)}</code> · <b>TTPs:</b> <code>${escapeHtml((cve.techniques || []).join(', '))}</code><br><br>${escapeHtml(cve.summary)}<br><br><b>NCSC SLA:</b> ${escapeHtml(cve.mitigations?.ncscSla || '')}`,
+          tags: [cve.cveId, cve.severity, ...(cve.techniques || []).slice(0, 3)],
+          label: cve.cveId
+        });
+        window.AnkiDojo.awardReconXp(`cve-${cve.cveId}`, cve.cveId);
+      }
       showDrawer();
     }
 
@@ -3781,6 +4249,16 @@
       `;
 
       document.getElementById('insp-copy-btn').onclick = () => copyBrief(`[${item.outlet || item.source} | ${item.date}] ${item.title}\n${exec.paragraphs.join('\n')}${item.url ? `\nSource: ${item.url}` : ''}\nMITRE Mapping: ${item.mitreMappingRationale || ''}\nTTPs: ${item.techniques.join(', ')}`);
+      const ankiBtn = document.getElementById('insp-anki-btn');
+      if (ankiBtn && window.AnkiDojo) {
+        ankiBtn.onclick = () => window.AnkiDojo.createCardFromIntel({
+          front: `<b>[${escapeHtml(item.outlet || item.source)}]</b> ${escapeHtml(item.title)}<br><br>Summarise the threat impact and candidate MITRE ATT&amp;CK® TTPs.`,
+          back: `${exec.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}<br><b>Mapped TTPs:</b> <code>${escapeHtml((item.techniques || []).join(', ') || 'None')}</code>`,
+          tags: ['Live-Intel', (item.source || 'CTI').replace(/\s+/g, '-'), ...(item.techniques || []).slice(0, 3)],
+          label: item.title.slice(0, 40)
+        });
+        window.AnkiDojo.awardReconXp(`intel-${item.id}`, item.title);
+      }
       showDrawer();
     }
 
@@ -4397,5 +4875,7 @@
   </script>
   <!-- Shared UI helpers: filter pills, matrix highlight, inspector drawer & technique inspector -->
   <script src="script.js"></script>
+  <!-- Anki deck engine, Cyber Knowledge Health Bar & TryHackMe-style Points/Rank Dojo -->
+  <script src="anki.js"></script>
 </body>
 </html>

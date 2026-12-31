@@ -153,5 +153,15 @@ function updatePillStyles(selector, dataAttr, activeVal) {
 
       document.getElementById('insp-copy-btn').onclick = () =>
         copyBrief(`[MITRE ATT&CK ${tech.id} - ${tech.name}]\n${tech.description}\nDetection: ${tech.detection}\nNCSC SLA: ${tech.mitigations.ncscSla}`);
+      const ankiBtn = document.getElementById('insp-anki-btn');
+      if (ankiBtn && window.AnkiDojo) {
+        ankiBtn.onclick = () => window.AnkiDojo.createCardFromIntel({
+          front: `<b>MITRE ATT&amp;CK ${escapeHtml(tech.id)}: ${escapeHtml(tech.name)}</b><br><br>What is the threat context, detection telemetry, and UK mitigation?`,
+          back: `<b>Tactic:</b> ${tac ? `${escapeHtml(tac.id)} (${escapeHtml(tac.name)})` : escapeHtml(tech.tactic)}<br><br>${escapeHtml(tech.description)}<br><br><b>Detection:</b> <code>${escapeHtml(tech.detection)}</code><br><br><b>NCSC SLA:</b> ${escapeHtml(tech.mitigations?.ncscSla || '')}`,
+          tags: [tech.id, tech.tactic, 'MITRE-ATTACK'],
+          label: `${tech.id}: ${tech.name}`
+        });
+        window.AnkiDojo.awardReconXp(`tech-${tech.id}`, tech.name);
+      }
       showDrawer();
     }

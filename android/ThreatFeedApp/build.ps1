@@ -2,6 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $root  = $PSScriptRoot
 $repo  = Split-Path -Parent $root
+$web   = Split-Path -Parent $repo
 $sdk   = "$env:LOCALAPPDATA\Android\Sdk"
 $bt    = "$sdk\build-tools\36.0.0"
 $jar   = "$sdk\platforms\android-37.0\android.jar"
@@ -24,11 +25,20 @@ $bundletool = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force "$out\res","$out\gen","$out\classes","$out\dex" | Out-Null
+New-Item -ItemType Directory -Force "$out\res","$out\gen","$out\classes","$out\dex","$out\assets\web" | Out-Null
+
+# Stage Android assets + latest repo web shell (Anki Dojo, Health Bar, Latest News Quiz)
+Copy-Item "$root\assets\*" "$out\assets\" -Recurse -Force
+foreach ($webFile in @('index.html', 'script.js', 'anki.js', 'favicon.svg', 'apple-touch-icon.png')) {
+    $src = Join-Path $web $webFile
+    if (Test-Path $src) {
+        Copy-Item $src (Join-Path "$out\assets\web" $webFile) -Force
+    }
+}
 
 # 1. Compile resources & link binary APK resources + R.java
 & "$bt\aapt2.exe" compile --dir "$root\res" -o "$out\res\compiled.zip"; if ($LASTEXITCODE) { throw 'aapt2 compile failed' }
-& "$bt\aapt2.exe" link -o "$out\unsigned.apk" -I $jar --manifest "$root\AndroidManifest.xml" -A "$root\assets" `
+& "$bt\aapt2.exe" link -o "$out\unsigned.apk" -I $jar --manifest "$root\AndroidManifest.xml" -A "$out\assets" `
     --java "$out\gen" "$out\res\compiled.zip" --auto-add-overlay; if ($LASTEXITCODE) { throw 'aapt2 link failed' }
 
 # 2. Compile Java -> DEX
@@ -59,7 +69,7 @@ Write-Host "Built $dist\ThreatFeed.apk"
 
 # 4. Build & sign Android App Bundle (.aab) when bundletool is available
 if ($bundletool) {
-    & "$bt\aapt2.exe" link --proto-format -o "$out\proto.apk" -I $jar --manifest "$root\AndroidManifest.xml" -A "$root\assets" `
+    & "$bt\aapt2.exe" link --proto-format -o "$out\proto.apk" -I $jar --manifest "$root\AndroidManifest.xml" -A "$out\assets" `
         "$out\res\compiled.zip" --auto-add-overlay; if ($LASTEXITCODE) { throw 'aapt2 proto link failed' }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem

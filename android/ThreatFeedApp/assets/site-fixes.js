@@ -74,7 +74,7 @@
     document.head.appendChild(style);
   } catch (e) {}
 
-  // Search shortcut helper invoked by MainActivity on Ctrl+F.
+  // Search & Anki Dojo shortcut helpers invoked by MainActivity on Ctrl+F / Ctrl+K.
   window.__tfFocusSearch = function () {
     var el = document.getElementById('global-search') || document.querySelector('input[type="search"],input[type="text"]');
     if (el) {
@@ -84,8 +84,18 @@
     }
   };
 
-  // Inspector drawer integration with Android predictive back & Escape key.
+  window.__tfFocusAnki = function () {
+    var el = document.getElementById('section-anki');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Inspector drawer & Anki modal integration with Android predictive back & Escape key.
   window.__tfCloseDrawer = function () {
+    var modal = document.getElementById('anki-card-modal');
+    if (modal && modal.open && window.AnkiDojo && typeof window.AnkiDojo.closeAddModal === 'function') {
+      window.AnkiDojo.closeAddModal();
+      return;
+    }
     if (typeof window.closeInspector === 'function') {
       window.closeInspector();
     }
@@ -94,7 +104,8 @@
   function syncDrawerState() {
     if (!window.AndroidBridge || typeof window.AndroidBridge.setDrawerOpen !== 'function') return;
     var drawer = document.getElementById('inspector-drawer');
-    var open = !!(drawer && !drawer.classList.contains('translate-x-full'));
+    var modal = document.getElementById('anki-card-modal');
+    var open = !!(drawer && !drawer.classList.contains('translate-x-full')) || !!(modal && modal.open);
     window.AndroidBridge.setDrawerOpen(open);
   }
 
@@ -102,7 +113,11 @@
     var drawer = document.getElementById('inspector-drawer');
     if (drawer && typeof MutationObserver === 'function') {
       new MutationObserver(syncDrawerState).observe(drawer, { attributes: true, attributeFilter: ['class'] });
-      syncDrawerState();
     }
+    var modal = document.getElementById('anki-card-modal');
+    if (modal && typeof MutationObserver === 'function') {
+      new MutationObserver(syncDrawerState).observe(modal, { attributes: true, attributeFilter: ['open'] });
+    }
+    syncDrawerState();
   } catch (e) {}
 })();

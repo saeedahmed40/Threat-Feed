@@ -42,9 +42,11 @@ import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.URLUtil;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -77,6 +79,7 @@ public class MainActivity extends Activity {
     private static final int MIN_TEXT_ZOOM = 60;
     private static final int MAX_TEXT_ZOOM = 200;
     private static final int DEFAULT_TEXT_ZOOM = 100;
+    private static final int REQUEST_FILE_CHOOSER = 1001;
     private static final String TAG = "ThreatFeed";
 
     // Captures <a download> clicks on blob:/data: URLs (PDF briefing, ATT&CK layer JSON)
@@ -105,6 +108,7 @@ public class MainActivity extends Activity {
     private long startedAt;
     private String lastUrl = HOME_URL;
     private String siteFixesJs;
+    private ValueCallback<Uri[]> filePathCallback;
 
     private Object backCallback;
     private boolean backRegistered = false;
@@ -178,7 +182,7 @@ public class MainActivity extends Activity {
         s.setSafeBrowsingEnabled(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
+        s.setAllowContentAccess(true);
         s.setUserAgentString(s.getUserAgentString() + " ThreatFeedApp/" + appVersionName());
 
         CookieManager.getInstance().setAcceptCookie(true);
@@ -187,6 +191,12 @@ public class MainActivity extends Activity {
         wv.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
         wv.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                WebResourceResponse local = serveBundledWebAsset(request);
+                return local != null ? local : super.shouldInterceptRequest(view, request);
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
@@ -256,6 +266,26 @@ public class MainActivity extends Activity {
             public boolean onConsoleMessage(ConsoleMessage m) {
                 Log.d(TAG, "console: " + m.message());
                 return true;
+            }
+
+            // Native Android file chooser so <input type="file"> imports .apkg / .txt / .tsv / .csv / .json Anki decks.
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                }
+                filePathCallback = callback;
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                try {
+                    startActivityForResult(Intent.createChooser(intent, "Import Anki Deck"), REQUEST_FILE_CHOOSER);
+                    return true;
+                } catch (ActivityNotFoundException e) {
+                    filePathCallback = null;
+                    Toast.makeText(MainActivity.this, R.string.msg_no_file_picker, Toast.LENGTH_SHORT).show();
+                    return false;
+                }
             }
         });
 
@@ -352,13 +382,77 @@ public class MainActivity extends Activity {
         wv.destroy();
     }
 
+    // Serves the APK's bundled Threat-Feed shell (index.html, script.js, anki.js, icons) on the
+    // real https://saeedahmed40.com/Threat-Feed/ origin so Anki Dojo, Cyber Knowledge Health Bar,
+    // and Latest News Health Check work immediately while live RSS feeds & summaries fetch online.
+    private WebResourceResponse serveBundledWebAsset(WebResourceRequest request) {
+        if (request == null || !"GET".equalsIgnoreCase(request.getMethod())) return null;
+        Uri uri = request.getUrl();
+        if (uri == null || !HOME_HOST.equalsIgnoreCase(uri.getHost())) return null;
+        String path = uri.getPath();
+        if (path == null) return null;
+
+        String assetPath = null;
+        String mime = null;
+        String encoding = "UTF-8";
+
+        if (path.equals("/Threat-Feed") || path.equals("/Threat-Feed/") || path.equals("/Threat-Feed/index.html")) {
+            assetPath = "web/index.html";
+            mime = "text/html";
+        } else if (path.equals("/Threat-Feed/anki.js")) {
+            assetPath = "web/anki.js";
+            mime = "application/javascript";
+        } else if (path.equals("/Threat-Feed/script.js")) {
+            assetPath = "web/script.js";
+            mime = "application/javascript";
+        } else if (path.equals("/Threat-Feed/favicon.svg")) {
+            assetPath = "web/favicon.svg";
+            mime = "image/svg+xml";
+        } else if (path.equals("/Threat-Feed/apple-touch-icon.png")) {
+            assetPath = "web/apple-touch-icon.png";
+            mime = "image/png";
+            encoding = null;
+        }
+
+        if (assetPath == null) return null;
+        try {
+            InputStream stream = getAssets().open(assetPath);
+            return new WebResourceResponse(mime, encoding, stream);
+        } catch (Exception e) {
+            return null; // Fall back to live HTTPS network if asset isn't bundled
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_FILE_CHOOSER && filePathCallback != null) {
+            Uri[] results = null;
+            if (resultCode == RESULT_OK && data != null) {
+                Uri single = data.getData();
+                if (single != null) {
+                    results = new Uri[]{ single };
+                } else if (data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+                    int count = data.getClipData().getItemCount();
+                    results = new Uri[count];
+                    for (int i = 0; i < count; i++) {
+                        results[i] = data.getClipData().getItemAt(i).getUri();
+                    }
+                }
+            }
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
+    }
+
     private String appVersionName() {
         try {
             PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
             if (pi != null && pi.versionName != null) return pi.versionName;
         } catch (Exception ignored) {
         }
-        return "1.5";
+        return "1.6";
     }
 
     private String siteFixes() {
@@ -589,6 +683,7 @@ public class MainActivity extends Activity {
         List<KeyboardShortcutInfo> items = new ArrayList<>();
         items.add(new KeyboardShortcutInfo(getString(R.string.shortcut_reload), KeyEvent.KEYCODE_R, KeyEvent.META_CTRL_ON));
         items.add(new KeyboardShortcutInfo(getString(R.string.shortcut_search), KeyEvent.KEYCODE_F, KeyEvent.META_CTRL_ON));
+        items.add(new KeyboardShortcutInfo(getString(R.string.shortcut_anki), KeyEvent.KEYCODE_K, KeyEvent.META_CTRL_ON));
         items.add(new KeyboardShortcutInfo(getString(R.string.shortcut_back), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_ALT_ON));
         items.add(new KeyboardShortcutInfo(getString(R.string.shortcut_forward), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_ALT_ON));
         items.add(new KeyboardShortcutInfo(getString(R.string.shortcut_home), KeyEvent.KEYCODE_MOVE_HOME, KeyEvent.META_ALT_ON));
@@ -615,6 +710,10 @@ public class MainActivity extends Activity {
             }
             if (ctrl && code == KeyEvent.KEYCODE_F && webView != null) {
                 webView.evaluateJavascript("window.__tfFocusSearch && window.__tfFocusSearch()", null);
+                return true;
+            }
+            if (ctrl && code == KeyEvent.KEYCODE_K && webView != null) {
+                webView.evaluateJavascript("window.__tfFocusAnki && window.__tfFocusAnki()", null);
                 return true;
             }
             if ((alt && code == KeyEvent.KEYCODE_DPAD_LEFT) || code == KeyEvent.KEYCODE_NAVIGATE_PREVIOUS) {
@@ -787,6 +886,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (filePathCallback != null) {
+            filePathCallback.onReceiveValue(null);
+            filePathCallback = null;
+        }
         if (Build.VERSION.SDK_INT >= 33 && backRegistered && backCallback != null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) backCallback);
             backRegistered = false;
