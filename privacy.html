@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Threat Feed</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#141414" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141414;
+      --panel: #1C1C1C;
+      --border: #2E2E2E;
+      --accent: #1BCA32;
+      --text: #FFFFFF;
+      --muted: #CFCFCF;
+      --dim: #8B8B8B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 2.25rem;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0.2rem 0 0;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+    h2 {
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 1.3rem;
+      margin: 0.4rem 0 1rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: #232323;
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="favicon.svg" alt="Threat Feed icon" />
+      <div>
+        <h1>Privacy Policy — Threat Feed</h1>
+        <p class="meta">App: Threat Feed (<code>com.saeedahmed40.threatfeed</code>) · Developer: Saeed Ahmed · Effective: 1 January 2027</p>
+      </div>
+    </header>
+
+    <p>
+      This Privacy Policy explains how the <strong>Threat Feed</strong> application—including the Android app
+      (phones, foldables, tablets, ChromeOS/Desktop, and Android XR), the Wear OS companion app, and the web app
+      at <a href="https://saeedahmed40.com/Threat-Feed/">saeedahmed40.com/Threat-Feed</a>—handles information.
+    </p>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>
+      Threat Feed is designed with privacy by default. The app does <strong>not</strong> require account registration
+      or sign-in, contains <strong>no advertisements</strong>, and does <strong>not</strong> collect, track, sell, or
+      share personal data, analytics telemetry, advertising identifiers, or location data.
+    </p>
+
+    <h2>2. Local On-Device Storage</h2>
+    <p>
+      To provide offline resilience and study tools, Threat Feed stores certain app state locally on your device
+      (using browser <code>localStorage</code> on Android/Web and <code>SharedPreferences</code> on Wear OS), including:
+    </p>
+    <ul>
+      <li>Cached cybersecurity news and advisory items for offline viewing</li>
+      <li>Anki Cyber Dojo study decks, review schedules, bookmarks, and knowledge progress</li>
+      <li>Interface preferences (such as zoom level and active filters)</li>
+    </ul>
+    <p>
+      This data never leaves your device unless you explicitly choose to export a file. You can erase all locally stored
+      data at any time by clearing the app's storage in your device settings or uninstalling the app.
+    </p>
+
+    <h2>3. File Imports and Exports</h2>
+    <p>
+      If you choose to import an Anki deck (<code>.apkg</code>, <code>.txt</code>, <code>.tsv</code>, <code>.csv</code>,
+      or <code>.json</code>) or export an executive briefing PDF or MITRE ATT&amp;CK layer JSON, those files are read or
+      generated solely on your device and are not uploaded to developer servers.
+    </p>
+
+    <h2>4. Third-Party Feeds and External Links</h2>
+    <p>
+      Threat Feed retrieves publicly available cybersecurity news, advisories, podcasts, and static summaries over HTTPS
+      from sources such as NCSC UK, Dark Reading, SecurityWeek, ICO (via Google News RSS), Hacker News (Algolia API),
+      CyberWire Daily, Darknet Diaries, and static files hosted on <code>saeedahmed40.com</code>, as well as public
+      asset CDNs (e.g., Google Fonts, Tailwind CDN, Chart.js, jsPDF). As with any standard HTTPS request, those external
+      servers receive routine network metadata (such as IP address and User-Agent) governed by their own privacy policies.
+    </p>
+    <p>
+      When you open an external news article, advisory, or reference link, it opens in your device's default browser
+      outside the Threat Feed app.
+    </p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      Threat Feed is intended for cybersecurity professionals and adult learners aged 18 and over. It is not directed
+      at children and does not knowingly collect personal information from anyone, including children under 13 (or the
+      applicable age of digital consent in your jurisdiction).
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time if app features change. Any updates will be posted at this URL
+      with a revised effective date.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or Threat Feed, please contact the developer,
+      <strong>Saeed Ahmed</strong>, via the support contact listed on the Threat Feed Google Play Store page or at
+      <a href="https://saeedahmed40.com/Threat-Feed/">https://saeedahmed40.com/Threat-Feed/</a>.
+    </p>
+
+    <footer>
+      &copy; 2027 Saeed Ahmed · Threat Feed (<code>com.saeedahmed40.threatfeed</code>)
+    </footer>
+  </main>
+</body>
+</html>
